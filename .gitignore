@@ -1,0 +1,15 @@
+# Rendered outputs, preview sheets, and temporary caches
+out/
+preview/
+tmp_*/
+__pycache__/
+*.pyc
+
+# Large reproducible / third-party binary media
+audio/*.wav
+audio/*.mp3
+assets/footage/
+assets/refs/
+assets/art/
+assets/_v*.png
+assets/chars/*.log
