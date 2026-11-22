@@ -428,15 +428,20 @@ def s_hyper_charge(c, t, lt, d):
 
 # =====================================================================  ACT II: CONQUERED FRONTIERS (1:35.43 - 2:37.26)
 def s_navier_stokes(c, t, lt, d):
+    """1:35.43 - 1:43.07 : DUAL SOLVER FRAMING — GPT (left, Forced C/D) + CLAUDE (right, Unforced) on 3D N-S Vortex!"""
     u = clamp(lt / max(0.01, d))
     eu = ease_io(u)
     draw_navier_stokes_vortex(c, t, lt, d)
-    _side_scrim(c, side="left", strength=0.34)
+    _side_scrim(c, side="left", strength=0.30)
+    _side_scrim(c, side="right", strength=0.30)
     a_ch = ease_out(ramp(lt, 0.15, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.45, d)))
-    draw_cel_char(c, "chars/c10_gpt_solver.png", lerp(320.0, 355.0, eu), H + 26, target_h=lerp(900.0, 945.0, eu),
+    draw_cel_char(c, "chars/c10_gpt_solver.png", lerp(285.0, 320.0, eu), H + 26, target_h=lerp(875.0, 920.0, eu),
                   alpha=0.92 * a_ch, ambient=(0.76, 0.80, 0.92), rim_col=COL_GPT, rim_dir=(-9, 4),
                   rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
-    draw_hud_frame(c, "MILLENNIUM PROBLEM // FLUID SINGULARITY", "NAVIER-STOKES RESOLVED", COL_GPT, alpha=0.78)
+    draw_cel_char(c, "chars/c16_claude_fluid.png", lerp(1635.0, 1600.0, eu), H + 26, target_h=lerp(875.0, 920.0, eu),
+                  alpha=0.92 * a_ch, ambient=(0.86, 0.78, 0.74), rim_col=COL_CLAUDE, rim_dir=(9, 4),
+                  rim_strength=0.98, bottom_fade=True, anchor=(0.5, 1.0))
+    draw_hud_frame(c, "MILLENNIUM PROBLEM // FLUID SINGULARITY", "GPT (C/D) · CLAUDE (UNFORCED)", COL_GPT, alpha=0.78)
     fl = 0.45 * (1.0 - ease_out(ramp(lt, 0.0, 0.45)))
     return dict(bloom=0.48, flash=fl)
 
@@ -459,17 +464,31 @@ def s_protein_genome(c, t, lt, d):
 
 
 def s_openai_theorems(c, t, lt, d):
-    """1:50.42 - 1:57.77 : 'Lights flashing by' — Specific Visualizations of OpenAI's Oct 6, 2026 Flagship Theorems!"""
+    """1:50.42 - 1:57.77 : 'Lights flashing by' — GPT unveiling OpenAI's Oct 6, 2026 Flagship Theorems (BSD · 4D Kakeya · Hodge)!"""
+    u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
     draw_openai_flagship_theorems(c, t, lt, d)
+    _side_scrim(c, side="left", strength=0.36)
+    a_ch = ease_out(ramp(lt, 0.15, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.45, d)))
+    draw_cel_char(c, "chars/c17_gpt_theorems.png", lerp(275.0, 310.0, eu), H + 26, target_h=lerp(900.0, 945.0, eu),
+                  alpha=0.94 * a_ch, ambient=(0.78, 0.82, 0.94), rim_col=COL_GPT, rim_dir=(-9, 4),
+                  rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
     draw_hud_frame(c, "OPENAI // FLAGSHIP PROOFS", "BSD · 4D KAKEYA · HODGE CM", COL_GPT, alpha=0.78)
     return dict(bloom=0.50)
 
 
 def s_worlds_unknown_riemann(c, t, lt, d):
+    """1:57.77 - 2:05.17 : 'Worlds Unknown' — CLAUDE gazing solemnly at the Re(s)=1/2 Riemann Monument!"""
     u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
     draw_video(c, "footage/nasa_blackhole.mp4", lt, t_min=1.0, t_max=11.0, speed=0.95,
                fit="contain", alpha=0.58, zoom=lerp(0.94, 0.99, u), grade=(0.95, 0.80, 0.78))
-    draw_riemann_monument(c, t, lt, d)
+    draw_riemann_monument(c, t, lt, d, show_left_code=False)
+    _side_scrim(c, side="left", strength=0.36)
+    a_ch = ease_out(ramp(lt, 0.15, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.45, d)))
+    draw_cel_char(c, "chars/c18_claude_monument.png", lerp(285.0, 325.0, eu), H + 26, target_h=lerp(920.0, 965.0, eu),
+                  alpha=0.94 * a_ch, ambient=(0.86, 0.76, 0.72), rim_col=WARM_GOLD, rim_dir=(-9, 4),
+                  rim_strength=1.05, bottom_fade=True, anchor=(0.5, 1.0))
     fl = 0.28 * (1.0 - ease_out(ramp(lt, 0.0, 0.35)))
     return dict(bloom=0.52, flash=fl)
 
@@ -507,6 +526,7 @@ def s_imminent_claude(c, t, lt, d):
 
 
 def s_sensors_fusion_alphaevolve(c, t, lt, d):
+    """2:12.53 - 2:19.90 : DUAL SOLVER FRAMING — GROK (left, Tokamak Fusion) + GEMINI (right, AlphaEvolve 4x4)!"""
     u = clamp(lt / max(0.01, d))
     eu = ease_io(u)
     draw_cosmic_nebula(c, t, col1=(0.14, 0.16, 0.45), col2=(0.45, 0.18, 0.22), col3=(0.40, 0.25, 0.10), alpha=0.52)
@@ -515,12 +535,16 @@ def s_sensors_fusion_alphaevolve(c, t, lt, d):
     draw_starfield_warp(c, t, speed=lerp(1.8, 2.7, u), streak=lerp(0.18, 0.26, u),
                         col_tint=WARM_GOLD, alpha=0.88, multicolor=1.0)
     draw_fusion_alphaevolve(c, t, lt, d)
-    _side_scrim(c, side="left", strength=0.34)
+    _side_scrim(c, side="left", strength=0.32)
+    _side_scrim(c, side="right", strength=0.32)
     a_ch = ease_out(ramp(lt, 0.15, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.45, d)))
-    draw_cel_char(c, "chars/c12_grok_fusion.png", lerp(320.0, 360.0, eu), H + 26, target_h=lerp(915.0, 965.0, eu),
+    draw_cel_char(c, "chars/c12_grok_fusion.png", lerp(290.0, 330.0, eu), H + 26, target_h=lerp(885.0, 935.0, eu),
                   alpha=0.92 * a_ch, ambient=(0.86, 0.76, 0.72), rim_col=COL_GROK, rim_dir=(-9, 4),
                   rim_strength=1.02, bottom_fade=True, anchor=(0.5, 1.0))
-    draw_hud_frame(c, "SENSORS // FUSION & ALGORITHMS", "BREACHING LIGHT CONE", WARM_GOLD, alpha=0.80)
+    draw_cel_char(c, "chars/c19_gemini_matrix.png", lerp(1630.0, 1590.0, eu), H + 26, target_h=lerp(885.0, 935.0, eu),
+                  alpha=0.92 * a_ch, ambient=(0.76, 0.78, 0.94), rim_col=COL_GEMINI, rim_dir=(9, 4),
+                  rim_strength=0.98, bottom_fade=True, anchor=(0.5, 1.0))
+    draw_hud_frame(c, "SENSORS // FUSION & ALGORITHMS", "GROK (TOKAMAK) · GEMINI (ALPHAEVOLVE)", WARM_GOLD, alpha=0.80)
     return dict(bloom=0.52)
 
 
@@ -574,13 +598,19 @@ def s_odyssey1_b(c, t, lt, d):
 
 
 def s_odyssey1_c(c, t, lt, d):
-    """2:49.75 - 2:56.00 : Odyssey I-C — Mathematics & Life Sciences Harmonic Resonance (Bridge into Riemann Suite)."""
+    """2:49.75 - 2:56.00 : Odyssey I-C — QWEN orchestrating Open-Source Scientific Code & Math<->Bio Convergence!"""
     u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
     carina = load_plate("nasa/carina_jwst.jpg")
     ken_burns(c, carina, u, z0=1.03, z1=1.11, p0=(18, -8), p1=(-18, 8), grade=(0.58, 0.64, 0.86))
-    draw_starfield_warp(c, t, speed=0.04, streak=0.004, col_tint=WARM_GOLD, alpha=0.55)
+    draw_starfield_warp(c, t, speed=0.04, streak=0.004, col_tint=COL_QWEN, alpha=0.55)
     draw_math_bio_resonance(c, t, lt, d)
-    draw_hud_frame(c, "CONVERGENCE // 2026", "MATH <-> BIOLOGY · UNIFIED HORIZON", WARM_GOLD, alpha=0.72)
+    _side_scrim(c, side="right", strength=0.38)
+    a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
+    draw_cel_char(c, "chars/c20_qwen_orbit.png", lerp(1525.0, 1485.0, eu), H + 24,
+                  target_h=lerp(945.0, 990.0, eu), alpha=a_ch, ambient=(0.76, 0.84, 0.94),
+                  rim_col=COL_QWEN, rim_dir=(9, 4), rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
+    draw_hud_frame(c, "OPEN INFRASTRUCTURE // QWEN", "AUTONOMOUS SCIENTIFIC CODE", COL_QWEN, alpha=0.74 * a_ch)
     fi = (1.0 - ease_out(ramp(lt, 0.0, 0.55))) * 0.58
     fo = ease_in(ramp(lt, d - 0.65, d)) * 0.60
     return dict(bloom=0.42, fade_black=max(fi, fo))
@@ -641,40 +671,56 @@ def s_riemann_suite_c(c, t, lt, d):
 
 
 def s_odyssey_crystals_a(c, t, lt, d):
-    """3:15.50 - 3:21.45 : Odyssey III-A — Night Earth + 3D GNoME Crystal Lattices ascending!"""
+    """3:15.50 - 3:21.45 : Odyssey III-A — Night Earth + GNoME Crystal Lattices + GEMINI in Quiet Wonder!"""
     u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
     draw_video(c, "footage/nasa_iss_earth.mp4", lt, t_min=6.0, t_max=18.0, speed=0.80,
-               zoom=lerp(1.10, 1.01, ease_io(u)), grade=(0.72, 0.82, 0.98))
-    draw_starfield_warp(c, t, speed=0.04, streak=0.003, col_tint=STAR_WHITE, alpha=0.50)
+               zoom=lerp(1.10, 1.01, eu), grade=(0.72, 0.82, 0.98))
+    draw_starfield_warp(c, t, speed=0.04, streak=0.003, col_tint=COL_GEMINI, alpha=0.50)
     draw_crystal_ascension(c, t, lt, d)
+    _side_scrim(c, side="left", strength=0.38)
+    a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
+    draw_cel_char(c, "chars/c21_gemini_crystal.png", lerp(335.0, 375.0, eu), H + 24,
+                  target_h=lerp(945.0, 990.0, eu), alpha=a_ch, ambient=(0.76, 0.78, 0.94),
+                  rim_col=COL_GEMINI, rim_dir=(-9, 4), rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
+    draw_hud_frame(c, "MATERIALS // GEMINI · GNoME", "380,000+ STABLE CRYSTALS", COL_GEMINI, alpha=0.74 * a_ch)
     fi = (1.0 - ease_out(ramp(lt, 0.0, 0.7))) * 0.60
     fo = ease_in(ramp(lt, d - 0.65, d)) * 0.58
     return dict(bloom=0.36, fade_black=max(fi, fo))
 
 
 def s_odyssey_quantum_b(c, t, lt, d):
-    """3:21.45 - 3:27.40 : Odyssey III-B — JWST Pillars + 3D Quantum Molecular Wavefunction Lattice!"""
+    """3:21.45 - 3:27.40 : Odyssey III-B — JWST Pillars + 3D Quantum Molecular Orbitals + KIMI Archivist!"""
     u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
     pil = load_plate("nasa/pillars_jwst.jpg")
     ken_burns(c, pil, u, z0=1.02, z1=1.10, p0=(-18, 8), p1=(18, -8), grade=(0.56, 0.68, 0.88))
-    draw_starfield_warp(c, t, speed=0.025, streak=0.002, col_tint=COL_QWEN, alpha=0.50)
+    draw_starfield_warp(c, t, speed=0.025, streak=0.002, col_tint=COL_KIMI, alpha=0.50)
     draw_quantum_wave_lattice(c, t, lt, d)
+    _side_scrim(c, side="left", strength=0.38)
+    a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
+    draw_cel_char(c, "chars/c22_kimi_archive.png", lerp(340.0, 380.0, eu), H + 24,
+                  target_h=lerp(945.0, 990.0, eu), alpha=a_ch, ambient=(0.74, 0.80, 0.96),
+                  rim_col=COL_KIMI, rim_dir=(-9, 4), rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
+    draw_hud_frame(c, "SYNTHESIS ARCHIVE // KIMI", "QUANTUM WAVEFUNCTIONS", COL_KIMI, alpha=0.74 * a_ch)
     fi = (1.0 - ease_out(ramp(lt, 0.0, 0.65))) * 0.58
     fo = ease_in(ramp(lt, d - 0.65, d)) * 0.58
     return dict(bloom=0.40, fade_black=max(fi, fo))
 
 
 def s_odyssey_hush_c(c, t, lt, d):
-    """3:27.40 - 3:33.33 : Odyssey III-C — Clean Milky Way Deceleration + 7 AI Beacons Synchronizing Before Stop!"""
+    """3:27.40 - 3:33.33 : REDESIGNED 3:28 SHOT — NASA Black Hole + 3D Gravitational-Wave Spacetime Fabric Collapsing into Silence!"""
     u = clamp(lt / max(0.01, d))
     draw_video(c, "footage/eso_milkyway.mp4", lt, t_min=18.0, t_max=30.0, speed=0.45,
-               zoom=lerp(1.06, 1.00, ease_out(u)), grade=(0.64, 0.72, 0.94))
-    draw_starfield_warp(c, t, speed=lerp(0.05, 0.008, ease_out(u)), streak=lerp(0.004, 0.001, ease_out(u)),
-                        col_tint=STAR_WHITE, alpha=0.55)
+               zoom=lerp(1.06, 1.00, ease_out(u)), grade=(0.45, 0.55, 0.80))
+    draw_video(c, "footage/nasa_blackhole.mp4", lt, t_min=4.0, t_max=11.0, speed=0.45,
+               fit="contain", alpha=0.42 * (1.0 - 0.5 * u), mode="screen", zoom=lerp(0.88, 0.72, ease_io(u)))
+    draw_starfield_warp(c, t, speed=lerp(0.28, 0.008, ease_out(u)), streak=lerp(0.032, 0.001, ease_out(u)),
+                        col_tint=ICE_CYAN, alpha=0.65, multicolor=0.6)
     draw_seven_beacons_hush(c, t, lt, d)
     fi = (1.0 - ease_out(ramp(lt, 0.0, 0.65))) * 0.58
-    fo = ease_in(ramp(lt, d - 0.85, d)) * 0.72
-    return dict(bloom=0.36, fade_black=max(fi, fo))
+    fo = ease_in(ramp(lt, d - 0.80, d)) * 0.75
+    return dict(bloom=0.42, fade_black=max(fi, fo))
 
 
 # =====================================================================  ACT III: NEW HORIZON & 4-PHASE FINALE (3:33.33 - 4:48.96)

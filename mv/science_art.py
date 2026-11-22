@@ -654,14 +654,12 @@ def draw_openai_flagship_theorems(c, t, lt, d):
 
     L = Layer()
 
-    # ----- 1. LEFT WING (cx=340): BIRCH & SWINNERTON-DYER CONJECTURE — Elliptic Curve y^2 = x^3 - 1.15x + 0.32
-    bx, by = 340.0, 495.0
-    sc_e = 118.0
-    # Coordinate axes
-    L.line((bx - 210, by), (bx + 210, by), (0.30, 0.48, 0.72), 1, a=0.35)
-    L.line((bx, by - 210), (bx, by + 210), (0.30, 0.48, 0.72), 1, a=0.35)
-    # Plot real elliptic curve branches y = +/- sqrt(x^3 - 1.15x + 0.32)
-    xs_e = np.linspace(-1.22, 1.65, 220)
+    # ----- 1. LEFT-CENTER (cx=660): BIRCH & SWINNERTON-DYER CONJECTURE (leaving far-left clear for GPT!)
+    bx, by = 665.0, 495.0
+    sc_e = 96.0
+    L.line((bx - 165, by), (bx + 165, by), (0.30, 0.48, 0.72), 1, a=0.35)
+    L.line((bx, by - 165), (bx, by + 165), (0.30, 0.48, 0.72), 1, a=0.35)
+    xs_e = np.linspace(-1.22, 1.65, 200)
     upper_oval, lower_oval, upper_inf, lower_inf = [], [], [], []
     for xv in xs_e:
         rhs = xv ** 3 - 1.15 * xv + 0.32
@@ -677,7 +675,6 @@ def draw_openai_flagship_theorems(c, t, lt, d):
     for seg in (upper_oval, lower_oval, upper_inf, lower_inf):
         if len(seg) >= 2:
             L.polyline(seg, ICE_CYAN, 2, a=0.92)
-    # Animated chord-and-tangent rational point group law P + Q = R!
     xp = -0.82 + 0.24 * math.sin(t * 1.4)
     yp = math.sqrt(max(0.0, xp ** 3 - 1.15 * xp + 0.32))
     xq = 1.18 + 0.14 * math.cos(t * 1.1)
@@ -687,38 +684,34 @@ def draw_openai_flagship_theorems(c, t, lt, d):
     L.line(p_pt, q_pt, WARM_GOLD, 2, a=0.82)
     L.circle(p_pt, 5, STAR_WHITE, -1, a=0.98)
     L.circle(q_pt, 5, STAR_WHITE, -1, a=0.98)
-    L.circle((bx, by), 225, COL_GPT, 1, a=0.22)
+    L.circle((bx, by), 182, COL_GPT, 1, a=0.22)
 
-    # ----- 2. CENTER CORE (cx=960): 4D KAKEYA CONJECTURE — Unit Needles in ALL Directions of R^4!
-    kx, ky = W * 0.5, 490.0
+    # ----- 2. CENTER-RIGHT (cx=1150): 4D KAKEYA CONJECTURE — Unit Needles in ALL Directions of R^4!
+    kx, ky = 1150.0, 490.0
     ang4 = t * 0.95
     c4, s4 = math.cos(ang4), math.sin(ang4)
     ry_k = t * 0.58
     rx_k = 0.28 * math.sin(t * 0.42)
     for idx in range(len(_KAKEYA_DIRS)):
         dx4, dy4, dz4, dw4 = _KAKEYA_DIRS[idx]
-        # 4D rotation in (x, w) plane!
         rx4 = dx4 * c4 - dw4 * s4
         rw4 = dx4 * s4 + dw4 * c4
-        # Stereographic-like projection from R^4 -> R^3
-        w_sc = 1.15 / (1.85 - rw4 * 0.55)
+        w_sc = 1.02 / (1.85 - rw4 * 0.55)
         vx, vy, vz = rx4 * w_sc, dy4 * w_sc, dz4 * w_sc
         ox, oy, oz = _KAKEYA_OFFS[idx]
-        p0_3 = _rot_yx(ox - vx * 0.92, oy - vy * 0.92, oz - vz * 0.92, ry_k, rx_k)
-        p1_3 = _rot_yx(ox + vx * 0.92, oy + vy * 0.92, oz + vz * 0.92, ry_k, rx_k)
-        s0 = _proj3d(*p0_3, kx, ky, fov=840.0, z_cam=4.1)
-        s1 = _proj3d(*p1_3, kx, ky, fov=840.0, z_cam=4.1)
+        p0_3 = _rot_yx(ox - vx * 0.85, oy - vy * 0.85, oz - vz * 0.85, ry_k, rx_k)
+        p1_3 = _rot_yx(ox + vx * 0.85, oy + vy * 0.85, oz + vz * 0.85, ry_k, rx_k)
+        s0 = _proj3d(*p0_3, kx, ky, fov=780.0, z_cam=4.1)
+        s1 = _proj3d(*p1_3, kx, ky, fov=780.0, z_cam=4.1)
         col = WARM_GOLD if (idx % 4 == 0) else (COL_GPT if idx % 2 == 0 else ICE_CYAN)
         L.line(s0[:2], s1[:2], col, 2 if idx % 5 == 0 else 1, a=0.68)
         L.circle(s1[:2], 2, STAR_WHITE, -1, a=0.85)
-    # Spherical restriction wave rings around 4D Kakeya core
-    for kr in (195, 275):
-        L.circle((kx, ky), kr + 10 * math.sin(t * 2.5 + kr), WARM_GOLD, 1, a=0.35)
+    for kr in (165, 225):
+        L.circle((kx, ky), kr + 8 * math.sin(t * 2.5 + kr), WARM_GOLD, 1, a=0.35)
 
-    # ----- 3. RIGHT WING (cx=1580): RATIONAL HODGE CONJECTURE (CM Abelian Torus Cycles) & QUASI-RIEMANN > 7/8
-    hx, hy = 1580.0, 495.0
-    # 3D Complex Abelian Torus C^g / Lambda with glowing interlocking algebraic cycles!
-    R_h, r_h = 0.95, 0.38
+    # ----- 3. FAR-RIGHT (cx=1635): RATIONAL HODGE CONJECTURE (CM Abelian Torus Cycles) & QUASI-RIEMANN > 7/8
+    hx, hy = 1635.0, 495.0
+    R_h, r_h = 0.84, 0.34
     ry_h, rx_h = -t * 0.62, 0.55
     for u_i in range(10):
         phi = u_i * 2 * math.pi / 10.0
@@ -729,9 +722,8 @@ def draw_openai_flagship_theorems(c, t, lt, d):
             z3 = (R_h + r_h * math.cos(th)) * math.sin(phi)
             y3 = r_h * math.sin(th)
             xr, yr, zr = _rot_yx(x3, y3, z3, ry_h, rx_h)
-            pts.append(_proj3d(xr, yr, zr, hx, hy, fov=720.0, z_cam=4.3)[:2])
+            pts.append(_proj3d(xr, yr, zr, hx, hy, fov=680.0, z_cam=4.3)[:2])
         L.polyline(pts, COL_GPT, 1, a=0.45)
-    # Highlighted glowing (p,p) Hodge Algebraic Cycle wrapping the torus!
     cyc = []
     for k in range(65):
         ph = k * 2 * math.pi / 64.0
@@ -740,25 +732,24 @@ def draw_openai_flagship_theorems(c, t, lt, d):
         z3 = (R_h + r_h * math.cos(th)) * math.sin(ph)
         y3 = r_h * math.sin(th)
         xr, yr, zr = _rot_yx(x3, y3, z3, ry_h, rx_h)
-        cyc.append(_proj3d(xr, yr, zr, hx, hy, fov=720.0, z_cam=4.3)[:2])
+        cyc.append(_proj3d(xr, yr, zr, hx, hy, fov=680.0, z_cam=4.3)[:2])
     L.polyline(cyc, WARM_GOLD, 2, a=0.92)
-    L.circle((hx, hy), 225, COL_GPT, 1, a=0.22)
+    L.circle((hx, hy), 182, COL_GPT, 1, a=0.22)
 
     L.comp(c, 1.0, mode="add")
     add_anamorphic_flare(c, kx, ky, col=COL_GPT, strength=0.38, width=0.92)
 
     a_tx = ease_out(clamp(u / 0.20))
-    draw_text(c, "OPENAI // 2026.10.06 · 722 MANUSCRIPTS · 372 FAMILIES", W * 0.5, 92, size=23, kind="mono",
-              col=COL_GPT, alpha=0.95 * a_tx, tracking=5, glow=0.38)
-    # Crisp titles beneath each of the 3 specific theorem visualizations
-    draw_text(c, "BSD CONJECTURE", bx, 745, size=18, kind="mono", col=ICE_CYAN, alpha=0.94 * a_tx, tracking=3, glow=0.25)
-    draw_text(c, "QUADRATIC TWISTS · y^2 = x^3 + ax + b", bx, 774, size=12, kind="mono", col=STAR_WHITE, alpha=0.76 * a_tx)
+    draw_text(c, "OPENAI // 2026.10.06 · 722 MANUSCRIPTS · 372 FAMILIES", 1150.0, 92, size=22, kind="mono",
+              col=COL_GPT, alpha=0.95 * a_tx, tracking=4, glow=0.38)
+    draw_text(c, "BSD CONJECTURE", bx, 718, size=17, kind="mono", col=ICE_CYAN, alpha=0.94 * a_tx, tracking=2, glow=0.25)
+    draw_text(c, "y^2 = x^3 + ax + b", bx, 746, size=12, kind="mono", col=STAR_WHITE, alpha=0.76 * a_tx)
 
-    draw_text(c, "4D KAKEYA CONJECTURE", kx, 765, size=19, kind="mono", col=WARM_GOLD, alpha=0.96 * a_tx, tracking=3, glow=0.30)
-    draw_text(c, "R^4 UNIT NEEDLES · SPHERICAL RESTRICTION", kx, 794, size=12, kind="mono", col=STAR_WHITE, alpha=0.78 * a_tx)
+    draw_text(c, "4D KAKEYA CONJECTURE", kx, 738, size=18, kind="mono", col=WARM_GOLD, alpha=0.96 * a_tx, tracking=2, glow=0.30)
+    draw_text(c, "R^4 UNIT NEEDLES · SPHERICAL RESTRICTION", kx, 766, size=12, kind="mono", col=STAR_WHITE, alpha=0.78 * a_tx)
 
-    draw_text(c, "HODGE CONJECTURE (CM)", hx, 745, size=18, kind="mono", col=WARM_GOLD, alpha=0.94 * a_tx, tracking=3, glow=0.25)
-    draw_text(c, "QUASI-RIEMANN Re(s)>7/8 · ETH REFUTED", hx, 774, size=12, kind="mono", col=STAR_WHITE, alpha=0.76 * a_tx)
+    draw_text(c, "HODGE CONJECTURE (CM)", hx, 718, size=17, kind="mono", col=WARM_GOLD, alpha=0.94 * a_tx, tracking=2, glow=0.25)
+    draw_text(c, "QUASI-RIEMANN >7/8 · ETH", hx, 746, size=12, kind="mono", col=STAR_WHITE, alpha=0.76 * a_tx)
 
 
 # =====================================================================  2:12.53 - 2:19.90
@@ -921,13 +912,13 @@ def draw_photon_geodesics(c, t, lt, d):
 # ODYSSEY III: 3D GNoME CRYSTAL LATTICES LIFTING OFF EARTH'S HORIZON
 def draw_crystal_ascension(c, t, lt, d):
     u = clamp(lt / max(0.01, d))
-    vis = ease_out(ramp(lt, 1.2, 3.4)) * (1.0 - ease_in(ramp(lt, d - 2.0, d)))
+    vis = ease_out(ramp(lt, 0.2, 1.4)) * (1.0 - ease_in(ramp(lt, d - 0.8, d)))
     L = Layer()
 
+    # Shifted cleanly to center-right so Gemini stands unobstructed on the left!
     specs = [
-        (W * 0.25, H * 0.48 - 55 * u, 0.72, COL_QWEN, "GNoME // 380,000+ CRYSTALS"),
-        (W * 0.50, H * 0.42 - 75 * u, 0.88, ICE_CYAN, "NEW SOLID-STATE ELECTROLYTES"),
-        (W * 0.75, H * 0.50 - 50 * u, 0.72, WARM_GOLD, "AUTONOMOUS LAB SYNTHESIS"),
+        (W * 0.48, H * 0.45 - 55 * u, 0.82, COL_GEMINI, "GNoME // 380,000+ CRYSTALS"),
+        (W * 0.76, H * 0.49 - 65 * u, 0.88, ICE_CYAN, "NEW SOLID-STATE MATERIALS"),
     ]
     cube_v = [(sx, sy, sz) for sx in (-0.5, 0.5) for sy in (-0.5, 0.5) for sz in (-0.5, 0.5)]
     cube_e = [(i, j) for i in range(8) for j in range(i + 1, 8)
@@ -994,11 +985,11 @@ def draw_celestial_astrolabe(c, t, lt, d):
 
 
 def draw_quantum_wave_lattice(c, t, lt, d):
-    """3:21.45 - 3:27.40 : Odyssey III-B — 3D Quantum Molecular Wavefunction & Autonomous Synthesis Lattice."""
+    """3:21.45 - 3:27.40 : Odyssey III-B — 3D Quantum Molecular Wavefunction & Autonomous Synthesis Lattice (Right-Center)."""
     u = clamp(lt / max(0.01, d))
     vis = ease_out(ramp(lt, 0.0, 0.7)) * (1.0 - ease_in(ramp(lt, d - 0.7, d)))
     L = Layer()
-    cx, cy = W * 0.5, H * 0.50
+    cx, cy = W * 0.60, H * 0.50
     ry = t * 0.45
     rx = 0.42 + 0.12 * math.sin(t * 0.6)
 
@@ -1034,30 +1025,58 @@ def draw_quantum_wave_lattice(c, t, lt, d):
 
 
 def draw_seven_beacons_hush(c, t, lt, d):
-    """3:27.40 - 3:33.33 : Odyssey III-C — 7 Color-Coded AI Beacons Decelerating into Hush Before 'Suddenly stop'."""
+    """3:27.40 - 3:33.33 : REDESIGNED 3:28 SHOT — 3D Gravitational-Wave Spacetime Fabric & 7 Chromatic Wakes Collapsing into Silence!"""
     u = clamp(lt / max(0.01, d))
-    vis = ease_out(ramp(lt, 0.0, 0.7)) * (1.0 - ease_in(ramp(lt, d - 0.8, d)))
+    vis = ease_out(ramp(lt, 0.0, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
     L = Layer()
     cx, cy = W * 0.5, H * 0.50
-    cols = [COL_KIMI, COL_DEEPSEEK, COL_GPT, COL_CLAUDE, COL_GEMINI, COL_QWEN, COL_GROK]
-    names = ["KIMI", "DEEPSEEK", "GPT", "CLAUDE", "GEMINI", "QWEN", "GROK"]
+    damp = 1.0 - 0.85 * ease_out(u)  # Gravitational waves dampen smoothly to dead stillness right at 'Suddenly stop'!
 
-    pts = []
+    # 1. Colossal 3D Curved Spacetime Gravity-Well Funnel Grid (top & bottom relativistic horizon mesh!)
+    ry = t * 0.16
+    rx = 0.44
+    n_rad, n_ang = 11, 48
+    ring_pts = []
+    for ri in range(n_rad):
+        rr = 0.35 + (ri / float(n_rad - 1)) * 2.45
+        # Deep hyperbolic spacetime gravity well + dampening quadrupole gravitational wave ripples!
+        well_y = -1.15 / (rr + 0.35) + 0.20 * damp * math.sin(rr * 4.5 - t * 3.8)
+        r_row = []
+        for ai in range(n_ang + 1):
+            ang = ai * 2.0 * math.pi / n_ang
+            quad = 0.14 * damp * math.cos(2.0 * ang + t * 1.6) * math.exp(-rr * 0.35)
+            xr, yr, zr = _rot_yx(math.cos(ang) * rr, well_y + quad + 0.25, math.sin(ang) * rr, ry, rx)
+            r_row.append(_proj3d(xr, yr, zr, cx, cy + 40, fov=920.0, z_cam=4.2)[:2])
+        ring_pts.append(r_row)
+        col_g = WARM_GOLD if ri <= 2 else (ICE_CYAN if ri <= 6 else (0.30, 0.48, 0.78))
+        L.polyline(r_row, col_g, 2 if ri <= 1 else 1, a=(0.68 - ri * 0.04) * vis)
+    # Meridional spacetime geodesics plunging into the central gravity well
+    for ai in range(0, n_ang, 4):
+        mer = [ring_pts[ri][ai] for ri in range(n_rad)]
+        L.polyline(mer, (0.38, 0.58, 0.88), 1, a=0.32 * vis)
+
+    # 2. 7 sweeping chromatic relativistic deceleration ribbons spiraling smoothly inward into a single pinpoint star!
+    cols = [COL_KIMI, COL_DEEPSEEK, COL_GPT, COL_CLAUDE, COL_GEMINI, COL_QWEN, COL_GROK]
+    r_tip = lerp(640.0, 12.0, ease_io(u))
     for j, col in enumerate(cols):
-        bx = lerp(300.0, W - 300.0, j / 6.0)
-        by = cy - math.sin((j / 6.0) * math.pi) * 95.0 + math.sin(t * 1.1 + j) * 5.0
-        pts.append((bx, by))
-        L.circle((bx, by), 6, STAR_WHITE, -1, a=0.96 * vis)
-        L.circle((bx, by), 18 + 4 * math.sin(t * 3.0 + j), col, 2, a=0.78 * vis)
-        L.circle((bx, by), 36, col, 1, a=0.28 * vis)
-    for j in range(6):
-        L.line(pts[j], pts[j + 1], (0.55, 0.70, 0.90), 1, a=0.38 * vis)
+        ang0 = j * 2.0 * math.pi / 7.0 + t * (0.45 * damp + 0.08)
+        pts = []
+        for k in range(32):
+            s = k / 31.0
+            rad = lerp(1080.0, r_tip, s ** 0.85)
+            ang = ang0 + (1.0 - s) * 0.85
+            pts.append((cx + math.cos(ang) * rad * 1.18, cy + math.sin(ang) * rad * 0.62))
+        L.polyline(pts, col, 2, a=0.78 * vis)
+        L.circle(pts[-1], 4, STAR_WHITE, -1, a=0.95 * vis)
+
+    # Central quiet singularity star condensing to pinpoint stillness
+    L.circle((cx, cy), lerp(22.0, 5.0, ease_io(u)), STAR_WHITE, -1, a=0.98 * vis)
+    L.circle((cx, cy), lerp(85.0, 18.0, ease_io(u)), WARM_GOLD, 2, a=0.72 * vis)
     L.comp(c, 1.0, mode="add")
 
-    for (bx, by), nm, col in zip(pts, names, cols):
-        draw_text(c, nm, bx, by + 44, size=13, kind="mono", col=col, alpha=0.84 * vis, tracking=3)
-    draw_text(c, "DECELERATION COMPLETE  //  APPROACHING UNKNOWN SECTOR", cx, 92, size=18, kind="mono",
-              col=STAR_WHITE, alpha=0.80 * vis, tracking=5)
+    add_anamorphic_flare(c, cx, cy, col=ICE_CYAN, strength=0.45 * (1.0 - 0.65 * u) * vis, width=0.92)
+    draw_text(c, "GRAVITATIONAL METRIC DAMPING  //  APPROACHING ZERO VELOCITY", cx, 88, size=17, kind="mono",
+              col=ICE_CYAN, alpha=0.82 * vis, tracking=4)
 
 
 # =====================================================================  2:19.90 - 2:37.26

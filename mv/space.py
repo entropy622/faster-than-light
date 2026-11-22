@@ -277,7 +277,7 @@ def draw_singularity_curve(c, t, lt, d):
 
 
 # ---------------------------------------------------------------- 1:57.77 - 2:05.17 : Riemann Critical Line Monument
-def draw_riemann_monument(c, t, lt, d):
+def draw_riemann_monument(c, t, lt, d, show_left_code=True):
     """2026.11.20 Riemann Hypothesis Formal Proof Monument: Critical Strip & Re(s) = 1/2 real zeros."""
     u = clamp(lt / max(0.01, d))
     draw_starfield_warp(c, t, speed=0.65, streak=0.06, col_tint=COL_CLAUDE, alpha=0.65)
@@ -340,9 +340,10 @@ def draw_riemann_monument(c, t, lt, d):
         "  forall s in C, zeta(s) = 0 ->",
         "  Re(s) = 1/2  or  trivial(s)",
     ]
-    for k, line in enumerate(lean_left):
-        draw_text(c, line, 115, 290 + k * 34, size=17, kind="mono",
-                  col=WARM_GOLD if k == 0 else STAR_WHITE, alpha=0.72 * a_txt, anchor=(0.0, 0.5), glow=0.2)
+    if show_left_code:
+        for k, line in enumerate(lean_left):
+            draw_text(c, line, 115, 290 + k * 34, size=17, kind="mono",
+                      col=WARM_GOLD if k == 0 else STAR_WHITE, alpha=0.72 * a_txt, anchor=(0.0, 0.5), glow=0.2)
 
     lean_right = [
         "175,187 MODULES COMPILED",
