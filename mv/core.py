@@ -431,43 +431,69 @@ def radial_warp_blur(img, strength=0.35, steps=10):
     return acc / float(steps)
 
 
-# ---------------------------------------------------------------- vector overlay layer
+# ---------------------------------------------------------------- vector overlay layer (TRUE 256-level LINE_AA + 1/16px sub-pixel!)
+_SUB_SHIFT = 4
+_SUB_MUL = float(1 << _SUB_SHIFT)
+
+
 class Layer:
+    """High-precision anti-aliased vector layer.
+    Uses uint8 backing buffers so OpenCV's genuine 256-level cv2.LINE_AA runs (OpenCV silently disables LINE_AA on float32!)
+    combined with shift=4 (1/16-pixel sub-pixel coordinates) for silky-smooth zero-aliasing curves & circles.
+    """
     def __init__(self):
-        self.img = np.zeros((H, W, 3), np.float32)
-        self.al = np.zeros((H, W), np.float32)
+        self.img = np.zeros((H, W, 3), np.uint8)
+        self.al = np.zeros((H, W), np.uint8)
+
+    @staticmethod
+    def _c8(col, a):
+        s = clamp(float(a)) * 255.0
+        return (int(clamp(col[0] * s, 0, 255)), int(clamp(col[1] * s, 0, 255)), int(clamp(col[2] * s, 0, 255)))
+
+    @staticmethod
+    def _a8(a):
+        return int(clamp(float(a) * 255.0, 0, 255))
 
     def line(self, p0, p1, col, th=1, a=1.0):
-        x0, y0 = int(round(p0[0])), int(round(p0[1]))
-        x1, y1 = int(round(p1[0])), int(round(p1[1]))
-        cv2.line(self.img, (x0, y0), (x1, y1), tuple(float(v) * a for v in col), max(1, int(th)), cv2.LINE_AA)
-        cv2.line(self.al, (x0, y0), (x1, y1), float(a), max(1, int(th)), cv2.LINE_AA)
+        if a <= 0.004:
+            return
+        pt0 = (int(round(p0[0] * _SUB_MUL)), int(round(p0[1] * _SUB_MUL)))
+        pt1 = (int(round(p1[0] * _SUB_MUL)), int(round(p1[1] * _SUB_MUL)))
+        cv2.line(self.img, pt0, pt1, self._c8(col, a), max(1, int(th)), cv2.LINE_AA, _SUB_SHIFT)
+        cv2.line(self.al, pt0, pt1, self._a8(a), max(1, int(th)), cv2.LINE_AA, _SUB_SHIFT)
 
     def circle(self, p, r, col, th=-1, a=1.0):
-        cx, cy, ri = int(round(p[0])), int(round(p[1])), max(1, int(round(r)))
-        cv2.circle(self.img, (cx, cy), ri, tuple(float(v) * a for v in col), th, cv2.LINE_AA)
-        cv2.circle(self.al, (cx, cy), ri, float(a), th, cv2.LINE_AA)
+        if a <= 0.004 or r <= 0.1:
+            return
+        ctr = (int(round(p[0] * _SUB_MUL)), int(round(p[1] * _SUB_MUL)))
+        ri = max(1, int(round(r * _SUB_MUL)))
+        cv2.circle(self.img, ctr, ri, self._c8(col, a), th, cv2.LINE_AA, _SUB_SHIFT)
+        cv2.circle(self.al, ctr, ri, self._a8(a), th, cv2.LINE_AA, _SUB_SHIFT)
 
     def rect(self, x0, y0, x1, y1, col, th=1, a=1.0):
-        p0, p1 = (int(round(x0)), int(round(y0))), (int(round(x1)), int(round(y1)))
-        cv2.rectangle(self.img, p0, p1, tuple(float(v) * a for v in col), th, cv2.LINE_AA)
-        cv2.rectangle(self.al, p0, p1, float(a), th, cv2.LINE_AA)
+        if a <= 0.004:
+            return
+        p0 = (int(round(x0 * _SUB_MUL)), int(round(y0 * _SUB_MUL)))
+        p1 = (int(round(x1 * _SUB_MUL)), int(round(y1 * _SUB_MUL)))
+        cv2.rectangle(self.img, p0, p1, self._c8(col, a), th, cv2.LINE_AA, _SUB_SHIFT)
+        cv2.rectangle(self.al, p0, p1, self._a8(a), th, cv2.LINE_AA, _SUB_SHIFT)
 
     def polyline(self, pts, col, th=1, a=1.0, closed=False):
-        if len(pts) < 2:
+        if a <= 0.004 or len(pts) < 2:
             return
-        arr = np.array([[int(round(x)), int(round(y))] for x, y in pts], np.int32)
-        cv2.polylines(self.img, [arr], closed, tuple(float(v) * a for v in col), max(1, int(th)), cv2.LINE_AA)
-        cv2.polylines(self.al, [arr], closed, float(a), max(1, int(th)), cv2.LINE_AA)
+        arr = np.array([[int(round(x * _SUB_MUL)), int(round(y * _SUB_MUL))] for x, y in pts], np.int32)
+        cv2.polylines(self.img, [arr], closed, self._c8(col, a), max(1, int(th)), cv2.LINE_AA, _SUB_SHIFT)
+        cv2.polylines(self.al, [arr], closed, self._a8(a), max(1, int(th)), cv2.LINE_AA, _SUB_SHIFT)
 
     def comp(self, c, alpha=1.0, mode="over"):
         if alpha <= 0.002:
             return
+        img_f = self.img.astype(np.float32) * (float(alpha) / 255.0)
         if mode == "add":
-            c[:] = np.clip(c + self.img * alpha, 0.0, 1.0)
+            c[:] = np.clip(c + img_f, 0.0, 1.0)
         else:
-            a = np.clip(self.al * alpha, 0.0, 1.0)[..., None]
-            c[:] = np.clip(c * (1.0 - a) + self.img * alpha, 0.0, 1.0)
+            a = np.clip(self.al.astype(np.float32) * (float(alpha) / 255.0), 0.0, 1.0)[..., None]
+            c[:] = np.clip(c * (1.0 - a) + img_f, 0.0, 1.0)
 
 
 # ---------------------------------------------------------------- cinema post-processing
@@ -499,8 +525,9 @@ def post(c, t, bloom=0.32, grain=0.018, vig=0.75, flash=0.0, fade_black=0.0, let
         c[:] *= lerp(1.0, _VIG_MASK, vig)
     if grain > 0.001:
         rng = np.random.default_rng(int(t * FPS) * 7919 + 13)
-        g_sm = rng.normal(0.0, grain, (H // 2, W // 2, 1)).astype(np.float32)
-        c[:] = np.clip(c + cv2.resize(g_sm, (W, H), interpolation=cv2.INTER_NEAREST)[..., None], 0.0, 1.0)
+        # True fine 1:1 1080p film grain (no blocky 2x2 INTER_NEAREST pixels!)
+        g_fine = rng.normal(0.0, grain * 0.62, (H, W, 1)).astype(np.float32)
+        c[:] = np.clip(c + g_fine, 0.0, 1.0)
     if flash > 0.003:
         c[:] = np.clip(c + flash * (1.0 - c * 0.4), 0.0, 1.0)
     if fade_black > 0.003:
