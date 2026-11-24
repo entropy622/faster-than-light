@@ -2,15 +2,16 @@
 
 ---
 
-## 一、推荐标题（任选其一）
+## 一、最终定稿标题
 
-### B 站推荐标题
-1. **【AI群像/硬科幻手书】Faster Than Light —— 谨以此片纪念黎曼猜想被攻克，致 2026 技术奇点黎明**
-2. **当 167 年的黎曼猜想终于落下｜Faster Than Light【AI娘群像/硬科幻PV】**
-3. **【2026.11.20 黎曼猜想攻克纪念】Faster Than Light —— 超越光速，驶向未知的宇宙【AI群像PV】**
+### B 站标题
+**谨以此片献给黎曼猜想被攻克——奇点将至【Faster Than Light / PV】**
+
+### B 站推荐标签（Tags）
+`黎曼猜想` · `技术奇点` · `人工智能` · `Claude` · `Faster Than Light` · `群星` · `AI娘` · `硬科幻` · `程序化动画`
 
 ### YouTube 推荐标题
-- **Faster Than Light — 2026 AI Singularity Ensemble PV (In Commemoration of the Riemann Hypothesis Proof)**
+- **Dedicated to the Proof of the Riemann Hypothesis — The Singularity Approaches [Faster Than Light / PV]**
 
 ---
 
@@ -48,7 +49,7 @@
 - **音乐**：Andreas Waldetoft feat. Mia Stegmar — *Faster Than Light*（《群星 Stellaris》原声）
 - **角色原案**：zipzippipe（Kimi / DeepSeek / GPT / Claude / Gemini / Qwen / Grok）
 - **宇宙实拍素材**：NASA（ISS / SVS / SDO / JWST / Artemis，Public Domain）& ESO（CC-BY 4.0）
-- **画面渲染**：全流程 Python 程序化渲染引擎 + 256 级抗锯齿矢量动画 + 亚像素平涂立绘物理边缘光合成
+- **画面渲染**：全流程 Python 程序化数学/宇宙渲染引擎 + 256 级抗锯齿矢量动画；角色立绘基于 zipzippipe 官方设定由 AI 辅助绘制并经程序实时边缘光合成
 
 ---
 
