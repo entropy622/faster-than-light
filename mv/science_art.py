@@ -432,23 +432,25 @@ def draw_llm_genesis_symphony(c, t, lt, d):
 _MODEL_TRACKS = [
     # (name, color, y_start, y_end, power, [(s, label), ...])  -- strictly non-crossing vertical bands!
     ("CLAUDE", COL_CLAUDE, 340.0, 155.0, 2.3, [
-        (0.42, "Unforced Navier-Stokes (2026.11)"),
-        (0.84, "RIEMANN HYPOTHESIS Re(s)=1/2 (2026.11.20)"),
+        (0.32, "Unforced Navier-Stokes"),
+        (0.62, "RIEMANN Re(s)=1/2 (11.20)"),
+        (0.90, "VP != VNP (73K LEAN 4)"),
     ]),
     ("OPENAI / GPT", COL_GPT, 470.0, 305.0, 2.3, [
-        (0.28, "Navier-Stokes C/D (2026.09)"),
-        (0.74, "BSD · 4D Kakeya · Hodge (722 Proofs)"),
+        (0.24, "Navier-Stokes C/D (09.08)"),
+        (0.56, "BSD · 4D Kakeya · Hodge"),
+        (0.88, "MATRIX EXPONENT w = 9/4"),
     ]),
     ("GEMINI", COL_GEMINI, 600.0, 455.0, 2.3, [
-        (0.22, "AlphaFold 3 · AlphaGenome"),
-        (0.66, "AlphaEvolve 4x4 · IMO Gold"),
+        (0.24, "AlphaFold 3 · AlphaGenome"),
+        (0.68, "AlphaEvolve 4x4 · IMO Gold"),
     ]),
     ("DEEPSEEK", COL_DEEPSEEK, 730.0, 605.0, 2.3, [
         (0.32, "Open-Weight DeepSeek-R1"),
         (0.72, "Lean Formal Proof Engine"),
     ]),
-    ("QWEN / GROK", COL_QWEN, 845.0, 745.0, 2.3, [
-        (0.38, "Frontier Open-Source SWE"),
+    ("GROK / xAI", COL_GROK, 845.0, 745.0, 2.3, [
+        (0.36, "Real-Time Frontier Telemetry"),
         (0.76, "Tokamak Fusion AI Control"),
     ]),
 ]
@@ -463,10 +465,10 @@ def draw_multi_model_singularity(c, t, lt, d):
 
     L = Layer()
     year_xs = [(240, "2023"), (660, "2024"), (1080, "2025"), (1520, "2026")]
-    # Labels fade out cleanly BEFORE curves pull into the warp aperture (ZERO text/curve desync!)
-    lbl_vis = 1.0 - ease_io(clamp((u - 0.62) / 0.11))
-    conv = ease_io(clamp((u - 0.70) / 0.30))
-    u_head = lerp(0.08, 1.0, ease_io(clamp(u / 0.68)))
+    # Hold ALL milestone labels 100% crisp through 1:31 (u=0.68..0.75) before converging into warp!
+    lbl_vis = 1.0 - ease_io(clamp((u - 0.74) / 0.10))
+    conv = ease_io(clamp((u - 0.78) / 0.22))
+    u_head = lerp(0.10, 1.0, ease_io(clamp(u / 0.62)))
 
     for gx, _ in year_xs:
         L.line((gx, 115), (gx, 880), (0.22, 0.38, 0.60), 1, a=0.28 * lbl_vis)
@@ -811,9 +813,9 @@ def draw_fusion_alphaevolve(c, t, lt, d):
 # =====================================================================  2:37.26 - 2:56.00
 # ODYSSEY I: GRAND CONSTELLATION OF CONQUERED SCIENTIFIC FRONTIERS
 _FRONTIER_NODES = [
-    (-1.82,  0.62,  0.25, "RIEMANN HYPOTHESIS", "Re(s) = 1/2 · 17.4M LEAN", COL_CLAUDE),
+    (-1.82,  0.62,  0.25, "RIEMANN · VP != VNP", "Re(s) = 1/2 · 73K LEAN", COL_CLAUDE),
     (-0.55,  0.96, -0.25, "NAVIER-STOKES BLOW-UP", "FORCED C/D & UNFORCED", COL_GPT),
-    ( 0.98,  0.76,  0.20, "BSD · 4D KAKEYA · HODGE", "722 OPENAI MANUSCRIPTS", COL_GPT),
+    ( 0.98,  0.76,  0.20, "MATRIX w=9/4 · BSD · KAKEYA", "OPENAI PROOFS · 2026", COL_GPT),
     ( 1.88,  0.04, -0.20, "ALPHAEVOLVE & IMO GOLD", "4x4 MATRIX · KISSING NUM", COL_GEMINI),
     ( 1.15, -0.78,  0.30, "ALPHAFOLD 3 & GENOME", "PROTEINS · DNA ATLAS", COL_GEMINI),
     (-0.22, -0.90, -0.20, "OPEN-WEIGHT REASONING", "DEEPSEEK-R1 · LEAN PROVER", COL_DEEPSEEK),
@@ -1189,134 +1191,277 @@ _PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 6
 
 
 def draw_riemann_prime_staircase(c, t, lt, d):
-    """2:56.00 - 3:02.50 : Prime-Counting Staircase pi(x) vs Li(x) + Harmonic Prime Waves on Left Wing."""
+    """2:56.00 - 3:02.50 : KINETIC BEAT-SYNCED Prime-Counting Staircase pi(x) vs Li(x) + Harmonic Prime Symphony!
+    Upgraded in v2.5 with dynamic frontier propulsion, rhythmic prime-hit shockwave pillars, error-bound envelope,
+    and beat-synced Riemann harmonic spectrum waves matching Suite III's kinetic pulse!
+    """
     u = clamp(lt / max(0.01, d))
-    vis = ease_out(ramp(lt, 0.0, 0.9)) * (1.0 - ease_in(ramp(lt, d - 0.7, d)))
+    vis = ease_out(ramp(lt, 0.0, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.60, d)))
+    # Crisp 130.537 BPM musical beat pulse for rhythmic '卡点' hits!
+    beat_sec = 0.45964
+    beat_ph = (t % beat_sec) / beat_sec
+    beat_kick = math.exp(-beat_ph * 5.8)
+
     L = Layer()
+    x0, x1 = 105.0, 1110.0
+    y0, y1 = 720.0, 215.0
 
-    x0, x1 = 110.0, 1080.0
-    y0, y1 = 760.0, 230.0
-    # Subtle coordinate grid
-    L.line((x0, y0), (x1, y0), (0.36, 0.50, 0.72), 1, a=0.45 * vis)
-    L.line((x0, y0), (x0, y1), (0.36, 0.50, 0.72), 1, a=0.45 * vis)
+    # Subtle glowing coordinate axes + fine rhythmic vertical prime grid ticks
+    L.line((x0, y0), (x1, y0), (0.40, 0.56, 0.80), 1, a=0.55 * vis)
+    L.line((x0, y0), (x0, y1), (0.40, 0.56, 0.80), 1, a=0.55 * vis)
+    for gy in range(1, 5):
+        yy = lerp(y0, y1, gy / 5.0)
+        L.line((x0, yy), (x1, yy), (0.28, 0.42, 0.64), 1, a=0.18 * vis)
 
-    x_max = lerp(24.0, 100.0, ease_io(u))
-    # Smooth Logarithmic Integral Li(x) approximation curve in glowing Ice Cyan
-    li_pts = []
-    for k in range(80):
-        xv = lerp(2.2, x_max, k / 79.0)
-        # Asymptotic Li(x) ~ x / ln(x) * (1 + 1/ln(x))
+    # Dynamic sweep from x=2 -> 100 across the 6.5s shot so prime jumps fire briskly in real time!
+    x_max = lerp(5.0, 100.5, ease_io(u))
+
+    # 1. Luminous Riemann Error-Bound Corridor: Li(x) +/- O(sqrt(x) log x) breathing softly with the beat!
+    li_pts, env_hi, env_lo = [], [], []
+    for k in range(96):
+        xv = lerp(2.2, x_max, k / 95.0)
         lnx = math.log(xv)
         liv = (xv / lnx) * (1.0 + 1.0 / lnx)
+        err = 0.34 * math.sqrt(xv) * (0.90 + 0.14 * beat_kick)
         px = lerp(x0, x1, (xv - 2.0) / 98.0)
-        py = lerp(y0, y1, clamp(liv / 31.0, 0.0, 1.05))
-        li_pts.append((px, py))
+        li_pts.append((px, lerp(y0, y1, clamp(liv / 30.5, 0.0, 1.05))))
+        env_hi.append((px, lerp(y0, y1, clamp((liv + err) / 30.5, 0.0, 1.05))))
+        env_lo.append((px, lerp(y0, y1, clamp((liv - err) / 30.5, 0.0, 1.05))))
     if len(li_pts) >= 2:
-        L.polyline(li_pts, ICE_CYAN, 2, a=0.72 * vis)
+        L.polyline(env_hi, ICE_CYAN, 1, a=0.34 * vis)
+        L.polyline(env_lo, ICE_CYAN, 1, a=0.34 * vis)
+        L.polyline(li_pts, ICE_CYAN, 2, a=0.84 * vis)
+        L.polyline(li_pts[-18:], STAR_WHITE, 2, a=0.72 * vis)
 
-    # Exact Prime-Counting Staircase pi(x) climbing in crisp golden steps!
+    # 2. Exact Prime-Counting Staircase pi(x) with LIVE HIT-SHOCKWAVES & VERTICAL RESONANCE BEAMS!
     st_pts = [(x0, y0)]
     cnt = 0
-    for p in _PRIMES:
+    last_p = 2
+    head_xy = (x0, y0)
+    for idx_p, p in enumerate(_PRIMES):
         if p > x_max:
             break
         px = lerp(x0, x1, (p - 2.0) / 98.0)
-        py_prev = lerp(y0, y1, cnt / 28.0)
+        py_prev = lerp(y0, y1, cnt / 27.5)
         cnt += 1
-        py_new = lerp(y0, y1, cnt / 28.0)
+        last_p = p
+        py_new = lerp(y0, y1, cnt / 27.5)
         st_pts.append((px, py_prev))
         st_pts.append((px, py_new))
-        L.circle((px, py_new), 3, STAR_WHITE, -1, a=0.88 * vis)
-    L.polyline(st_pts, WARM_GOLD, 2, a=0.92 * vis)
+        head_xy = (px, py_new)
 
-    # Harmonic prime oscillation waves radiating beneath the staircase (music of the primes!)
-    for hi in range(3):
+        # Residual laser tick linking pi(p) to Li(p)
+        lnp = math.log(max(2.2, float(p)))
+        li_p = (p / lnp) * (1.0 + 1.0 / lnp)
+        py_li = lerp(y0, y1, clamp(li_p / 30.5, 0.0, 1.05))
+        L.line((px, py_new), (px, py_li), COL_CLAUDE, 1, a=0.45 * vis)
+
+        # '卡点' HIT EFFECT: right when x_max crosses prime p, fire golden harmonic ripple & resonance beam!
+        dp = x_max - p
+        if 0.0 <= dp <= 16.0:
+            hu = dp / 16.0
+            fade_h = (1.0 - hu) ** 1.4
+            L.circle((px, py_new), 6.0 + 78.0 * ease_out(hu), WARM_GOLD, 2, a=0.92 * fade_h * vis)
+            L.circle((px, py_new), 4.0 + 36.0 * ease_out(hu), STAR_WHITE, 1, a=0.80 * fade_h * vis)
+            # Vertical resonance beam shooting straight down to the harmonic wave deck!
+            L.line((px, py_new), (px, 885.0), WARM_GOLD, 2 if dp < 4.5 else 1, a=0.72 * fade_h * vis)
+        L.circle((px, py_new), 4 if dp < 6.0 else 3, STAR_WHITE, -1, a=0.94 * vis)
+
+    # Extend active horizontal step right to x_max frontier
+    fx_cur = lerp(x0, x1, clamp((x_max - 2.0) / 98.0))
+    st_pts.append((fx_cur, head_xy[1]))
+    head_xy = (fx_cur, head_xy[1])
+
+    L.polyline(st_pts, COL_CLAUDE, 4, a=0.42 * vis)
+    L.polyline(st_pts, WARM_GOLD, 2, a=0.96 * vis)
+    L.polyline(st_pts[-10:], STAR_WHITE, 2, a=0.94 * vis)
+
+    # Blazing active frontier comet head pulsing on every musical beat!
+    L.circle(head_xy, 7 + 3 * beat_kick, STAR_WHITE, -1, a=0.98 * vis)
+    L.circle(head_xy, 20 + 14 * beat_kick, WARM_GOLD, 2, a=0.88 * vis)
+    L.circle(head_xy, 42 + 18 * beat_kick, COL_CLAUDE, 1, a=0.42 * vis)
+    # Sweeping vertical scan hairline right at x_max
+    L.line((fx_cur, y1 - 12), (fx_cur, 895.0), STAR_WHITE, 1, a=(0.35 + 0.35 * beat_kick) * vis)
+
+    # 3. BEAT-DRIVEN HARMONIC PRIME SYMPHONY (Explicit Formula Oscillations + Live Spectrum Bars!)
+    deck_y = 818.0
+    # 36 beat-reactive prime-harmonic equalizer bars across bottom deck
+    n_bars = 38
+    for bi in range(n_bars):
+        bu = bi / float(n_bars - 1)
+        bx = lerp(x0, x1, bu)
+        xv = 2.0 + bu * 98.0
+        amp_b = 0.0
+        for g in RIEMANN_ZEROS[:4]:
+            amp_b += math.sin(g * math.log(xv) * 0.55 - t * 3.2)
+        bh = (14.0 + abs(amp_b) * 14.0) * (0.72 + 0.65 * beat_kick)
+        active_b = (xv <= x_max)
+        bcol = WARM_GOLD if (active_b and abs(bx - fx_cur) < 120.0) else (COL_CLAUDE if active_b else (0.28, 0.42, 0.66))
+        L.line((bx, deck_y + 38.0), (bx, deck_y + 38.0 - bh), bcol, 2, a=(0.75 if active_b else 0.22) * vis)
+
+    # 4 intertwined glowing Riemann zero-harmonic waves pulsing dynamically with beat_kick
+    for hi in range(4):
         g = RIEMANN_ZEROS[hi]
         wpts = []
-        for k in range(90):
-            s = k / 89.0
+        for k in range(100):
+            s = k / 99.0
             xv = 2.0 + s * 98.0
-            wy = 825.0 + hi * 28.0 + math.sin(g * math.log(xv) * 0.45 - t * 2.2) * (18.0 - hi * 4.0)
+            boost_w = 1.0 + 0.48 * beat_kick + 0.55 * math.exp(-((xv - x_max) / 14.0) ** 2)
+            wy = deck_y + (hi - 1.5) * 18.0 + math.sin(g * math.log(xv) * 0.52 - t * (3.0 + hi * 0.4)) * (19.0 - hi * 3.0) * boost_w
             wpts.append((lerp(x0, x1, s), wy))
-        L.polyline(wpts, COL_CLAUDE if hi == 0 else WARM_GOLD, 1, a=(0.65 - hi * 0.16) * vis)
+        wcol = WARM_GOLD if hi == 0 else (COL_CLAUDE if hi == 1 else ICE_CYAN)
+        L.polyline(wpts, wcol, 2 if hi < 2 else 1, a=(0.82 - hi * 0.14) * vis)
 
     L.comp(c, 1.0, mode="add")
-    draw_text(c, "THE MUSIC OF THE PRIMES  //  pi(x)  vs  Li(x)", (x0 + x1) * 0.5, 165, size=20, kind="mono",
-              col=WARM_GOLD, alpha=0.92 * vis, tracking=4, glow=0.30)
-    draw_text(c, "ERROR BOUND:  |pi(x) - Li(x)| = O(sqrt(x) log x)  <=>  Re(s) = 1/2", (x0 + x1) * 0.5, 200,
-              size=13, kind="mono", col=ICE_CYAN, alpha=0.78 * vis, tracking=2)
+    add_anamorphic_flare(c, head_xy[0], head_xy[1], col=WARM_GOLD, strength=(0.28 + 0.28 * beat_kick) * vis, width=0.72)
+
+    # Crisp live mathematical telemetry
+    lnx_m = math.log(max(2.2, x_max))
+    li_now = (x_max / lnx_m) * (1.0 + 1.0 / lnx_m)
+    draw_text(c, "THE MUSIC OF THE PRIMES  //  pi(x)  vs  Li(x)", (x0 + x1) * 0.5, 134, size=21, kind="mono",
+              col=WARM_GOLD, alpha=0.95 * vis, tracking=4, glow=0.35)
+    draw_text(c, f"PRIME p = {last_p:02d}   |   pi(x) = {cnt:02d}   |   Li(x) = {li_now:05.2f}   |   |pi - Li| = O(sqrt(x) log x)",
+              (x0 + x1) * 0.5, 172, size=14, kind="mono", col=ICE_CYAN, alpha=0.88 * vis, tracking=2)
 
 
 def draw_riemann_zeta_surface(c, t, lt, d, cx_shift=0.58):
-    """3:02.50 - 3:09.00 : 3D Rotating Complex-Plane Riemann Zeta Surface |zeta(sigma + it)| + Lean 4 Proof Tree!"""
+    """3:02.50 - 3:09.00 : DYNAMIC BEAT-SYNCED 3D Riemann Zeta Surface |zeta(sigma + it)| + Zero-Lock Pillars & Lean 4 Proof Tree!
+    Upgraded in v2.5: dramatic camera sweep, living energy wave racing down the Re(s)=1/2 critical valley,
+    beat-synced zero-well light pillars & shockwave rings as each zero locks, and animated Lean 4 proof compilation!
+    """
     u = clamp(lt / max(0.01, d))
-    vis = ease_out(ramp(lt, 0.0, 0.7)) * (1.0 - ease_in(ramp(lt, d - 0.7, d)))
-    draw_cosmic_nebula(c, t, col1=(0.10, 0.18, 0.44), col2=(0.45, 0.22, 0.12), col3=(0.35, 0.24, 0.08), alpha=0.58)
-    draw_starfield_warp(c, t, speed=0.06, streak=0.006, col_tint=COL_CLAUDE, alpha=0.65)
+    vis = ease_out(ramp(lt, 0.0, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.60, d)))
+    beat_sec = 0.45964
+    beat_ph = (t % beat_sec) / beat_sec
+    beat_kick = math.exp(-beat_ph * 5.8)
+
+    draw_cosmic_nebula(c, t, col1=(0.10, 0.18, 0.44), col2=(0.48, 0.23, 0.12), col3=(0.38, 0.26, 0.08), alpha=0.60)
+    draw_starfield_warp(c, t, speed=0.075, streak=0.008, col_tint=COL_CLAUDE, alpha=0.68)
 
     L = Layer()
     cx, cy = W * cx_shift, H * 0.54
-    ry = lerp(-0.55, 0.45, ease_io(u))
-    rx = 0.52 + 0.08 * math.sin(u * math.pi)
+    # Bold cinematic 3D camera sweep + subtle beat-kick focal punch!
+    ry = lerp(-0.76, 0.58, ease_io(u))
+    rx = lerp(0.44, 0.64, ease_io(u)) + 0.06 * math.sin(u * math.pi * 2.0)
+    fov_z = 880.0 + 32.0 * beat_kick
+    z_cam = lerp(4.65, 4.15, ease_io(u))
 
-    # 3D Complex Strip sigma in [0, 1] (x), Im(s) in [12, 46] (z), height y = |zeta(sigma + it)|!
-    n_sig, n_im = 21, 44
+    # Living energy scan wave racing down the critical strip Im(s) = 12 -> 46, hitting all 8 zeros dynamically!
+    im_scan = lerp(12.2, 45.8, ease_io(u))
+
+    n_sig, n_im = 21, 48
     sig_vals = np.linspace(0.0, 1.0, n_sig)
     im_vals = np.linspace(12.0, 46.0, n_im)
     zeros_local = [14.1347, 21.0220, 25.0108, 30.4248, 32.9351, 37.5862, 40.9187, 43.3271]
+
+    # Check if im_scan just struck a zero for an extra '卡点' flash boost!
+    zero_hit = 0.0
+    for g in zeros_local:
+        dt_g = im_scan - g
+        if 0.0 <= dt_g <= 2.6:
+            zero_hit = max(zero_hit, math.exp(-dt_g * 1.4))
+    hit_power = max(beat_kick * 0.55, zero_hit)
 
     grid = []
     for si, sg in enumerate(sig_vals):
         row = []
         for ii, imv in enumerate(im_vals):
-            # Physically faithful visual landscape: dips sharply to ZERO strictly on sigma=0.5 at every real zero!
             dist_crit = abs(sg - 0.5)
             z_prod = 1.0
             for g in zeros_local:
                 dg = math.hypot((sg - 0.5) * 4.5, (imv - g) * 0.55)
                 z_prod *= min(1.0, (dg / 1.45) ** 0.85)
-            h_val = 0.12 + 0.92 * z_prod + 0.35 * (dist_crit ** 1.6) * (0.7 + 0.3 * math.sin(imv * 0.7 + t))
-            x3 = (sg - 0.5) * 2.55
-            z3 = ((imv - 29.0) / 17.0) * 2.35
-            y3 = h_val * 0.85 - 0.38
+            # Seismic living wave ripple propagating along the 3D topology around im_scan!
+            wave_bump = 0.14 * math.exp(-((imv - im_scan) / 2.2) ** 2) * math.cos((sg - 0.5) * 9.0 - t * 6.0)
+            h_val = 0.12 + 0.94 * z_prod + 0.38 * (dist_crit ** 1.55) * (0.72 + 0.28 * math.sin(imv * 0.85 - t * 2.4)) + wave_bump
+            x3 = (sg - 0.5) * 2.68
+            z3 = ((imv - 29.0) / 17.0) * 2.48
+            y3 = h_val * 0.88 - 0.40
             xr, yr, zr = _rot_yx(x3, y3, z3, ry, rx)
-            row.append(_proj3d(xr, yr, zr, cx, cy, fov=860.0, z_cam=4.5)[:2])
+            row.append(_proj3d(xr, yr, zr, cx, cy, fov=fov_z, z_cam=z_cam)[:2])
         grid.append(row)
 
     # Longitudinal lines along constant Re(s) = sigma
     for si in range(n_sig):
-        is_crit = (si == n_sig // 2)  # Exact Re(s) = 1/2!
-        col = WARM_GOLD if is_crit else (COL_CLAUDE if abs(si - n_sig // 2) <= 2 else (0.34, 0.52, 0.82))
-        L.polyline(grid[si], col, 3 if is_crit else 1, a=(0.98 if is_crit else 0.42) * vis)
-    # Cross-section iso-t ribs
+        is_crit = (si == n_sig // 2)
+        col = WARM_GOLD if is_crit else (COL_CLAUDE if abs(si - n_sig // 2) <= 2 else (0.34, 0.56, 0.88))
+        L.polyline(grid[si], col, 3 if is_crit else 1, a=(0.98 if is_crit else 0.44) * vis)
+        if is_crit:
+            L.polyline(grid[si], STAR_WHITE, 1, a=(0.72 + 0.26 * hit_power) * vis)
+
+    # Cross-section iso-t ribs — dynamically illuminated as the scan wave races over them!
     for ii in range(0, n_im, 2):
+        imv = float(im_vals[ii])
+        scan_glow = math.exp(-((imv - im_scan) / 3.2) ** 2)
         rib = [grid[si][ii] for si in range(n_sig)]
-        L.polyline(rib, (0.45, 0.62, 0.88), 1, a=0.28 * vis)
+        rcol = WARM_GOLD if scan_glow > 0.55 else (ICE_CYAN if scan_glow > 0.18 else (0.42, 0.60, 0.88))
+        L.polyline(rib, rcol, 2 if scan_glow > 0.45 else 1, a=(0.24 + 0.72 * scan_glow) * vis)
 
-    # Mark EVERY real non-trivial zero plunging down to 0 along the Re(s)=1/2 valley!
+    # Sweeping blazing golden scanner cursor riding down the Re(s)=1/2 valley!
+    z3_sc = ((im_scan - 29.0) / 17.0) * 2.48
+    xr_s, yr_s, zr_s = _rot_yx(0.0, -0.32, z3_sc, ry, rx)
+    sx_s, sy_s, _ = _proj3d(xr_s, yr_s, zr_s, cx, cy, fov=fov_z, z_cam=z_cam)
+    L.circle((sx_s, sy_s), 8 + 4 * hit_power, STAR_WHITE, -1, a=0.98 * vis)
+    L.circle((sx_s, sy_s), 24 + 16 * hit_power, WARM_GOLD, 2, a=0.92 * vis)
+
+    # Mark EVERY real non-trivial zero — detonating VERTICAL GOLDEN PILLARS & 3D SHOCKWAVES right as im_scan crosses it!
+    n_locked = 0
     for idx, g in enumerate(zeros_local):
-        z3 = ((g - 29.0) / 17.0) * 2.35
+        z3 = ((g - 29.0) / 17.0) * 2.48
         xr, yr, zr = _rot_yx(0.0, -0.34, z3, ry, rx)
-        px, py, _ = _proj3d(xr, yr, zr, cx, cy, fov=860.0, z_cam=4.5)
-        L.circle((px, py), 6, STAR_WHITE, -1, a=0.98 * vis)
-        L.circle((px, py), 16 + 4 * math.sin(t * 4.0 + idx), WARM_GOLD, 2, a=0.82 * vis)
+        px, py, _ = _proj3d(xr, yr, zr, cx, cy, fov=fov_z, z_cam=z_cam)
+        dt_z = im_scan - g
+        locked = (dt_z >= 0.0)
+        if locked:
+            n_locked += 1
+        # Vertical glowing zero-well pillar shooting upward out of the surface when locked!
+        if locked:
+            pillar_k = clamp(dt_z / 1.8)
+            xr_t, yr_t, zr_t = _rot_yx(0.0, lerp(-0.34, 1.05, ease_out(pillar_k)), z3, ry, rx)
+            ptx, pty, _ = _proj3d(xr_t, yr_t, zr_t, cx, cy, fov=fov_z, z_cam=z_cam)
+            L.line((px, py), (ptx, pty), WARM_GOLD, 2 if dt_z < 3.5 else 1, a=(0.88 if dt_z < 3.5 else 0.42) * vis)
+            L.line((px, py), (ptx, pty), STAR_WHITE, 1, a=(0.75 if dt_z < 2.2 else 0.18) * vis)
+            # Expanding 3D horizontal shockwave ring in the complex plane right on zero hit!
+            if dt_z <= 5.5:
+                ru = dt_z / 5.5
+                rr_ring = 0.12 + 0.92 * ease_out(ru)
+                ring_3d = []
+                for k in range(37):
+                    ang = k * 2.0 * math.pi / 36.0
+                    rx3, ry3, rz3 = _rot_yx(rr_ring * math.cos(ang), -0.32, z3 + rr_ring * math.sin(ang) * 0.55, ry, rx)
+                    ring_3d.append(_proj3d(rx3, ry3, rz3, cx, cy, fov=fov_z, z_cam=z_cam)[:2])
+                L.polyline(ring_3d, WARM_GOLD, 2, a=0.92 * (1.0 - ru) * vis, closed=True)
+        L.circle((px, py), 6 if locked else 4, STAR_WHITE if locked else ICE_CYAN, -1, a=(0.98 if locked else 0.55) * vis)
+        L.circle((px, py), (18 + 6 * beat_kick) if locked else 11, WARM_GOLD if locked else (0.45, 0.62, 0.86),
+                 2 if locked else 1, a=(0.88 if locked else 0.38) * vis)
 
-    # Right-side subtle Lean 4 Proof Compilation Tree converging into Q.E.D. (leaving left clear for Claude!)
-    root_x = W - 115.0
+    # Right-side Animated Lean 4 Proof Compilation Tree locking sequentially on musical beats into blazing Q.E.D. hub!
+    root_x = W - 110.0
+    hub_xy = (root_x - 135.0, 470.0)
     for k in range(6):
-        by = 280.0 + k * 78.0
-        L.line((root_x, by), (root_x - 125.0, 470.0), COL_CLAUDE if k % 2 == 0 else ICE_CYAN, 1, a=0.45 * vis)
-        L.circle((root_x, by), 4, STAR_WHITE, -1, a=0.88 * vis)
-    L.circle((root_x - 125.0, 470.0), 8, WARM_GOLD, 2, a=0.88 * vis)
+        by = 275.0 + k * 78.0
+        k_done = (u >= (k + 0.5) / 6.8)
+        L.line((root_x, by), hub_xy, WARM_GOLD if k_done else (0.32, 0.48, 0.72), 2 if k_done else 1,
+               a=(0.76 if k_done else 0.28) * vis)
+        # Travelling proof-verification photon racing down each branch into the Q.E.D. hub!
+        pu = (t * 1.45 + k * 0.18) % 1.0
+        pkx, pky = lerp(root_x, hub_xy[0], pu), lerp(by, hub_xy[1], pu)
+        L.circle((pkx, pky), 3.5, STAR_WHITE, -1, a=(0.95 if k_done else 0.35) * vis)
+        L.circle((root_x, by), 5 if k_done else 3.5, WARM_GOLD if k_done else STAR_WHITE, -1, a=0.92 * vis)
+    L.circle(hub_xy, 9 + 4 * hit_power, STAR_WHITE, -1, a=0.98 * vis)
+    L.circle(hub_xy, 22 + 12 * hit_power, WARM_GOLD, 2, a=0.90 * vis)
 
     L.comp(c, 1.0, mode="add")
-    add_anamorphic_flare(c, cx, cy + 40, col=COL_CLAUDE, strength=0.35 * vis, width=0.88)
+    add_anamorphic_flare(c, sx_s, sy_s, col=WARM_GOLD, strength=(0.30 + 0.38 * hit_power) * vis, width=0.88)
 
     draw_text(c, "RIEMANN ZETA TOPOLOGY  //  |zeta(sigma + it)|", cx, 92, size=22, kind="mono",
               col=WARM_GOLD, alpha=0.95 * vis, tracking=4, glow=0.38)
-    draw_text(c, "EVERY ZERO VALLEY LOCKED ON Re(s) = 1/2  ·  175,187 LEAN 4 MODULES", cx, 130,
-              size=13, kind="mono", col=ICE_CYAN, alpha=0.82 * vis, tracking=2)
-    draw_text(c, "17,400,000 LINES · 0 SORRY", W - 105, 220, size=14, kind="mono", col=WARM_GOLD, alpha=0.84 * vis, anchor=(1.0, 0.5), tracking=2)
+    draw_text(c, f"Im(s) = {im_scan:6.2f}   |   ZERO LOCKS: {n_locked}/8 ON Re(s) = 1/2   |   175,187 LEAN 4 MODULES",
+              cx, 130, size=13, kind="mono", col=ICE_CYAN, alpha=0.88 * vis, tracking=2)
+    draw_text(c, "17,400,000 LINES · 0 SORRY", W - 102, 220, size=14, kind="mono", col=WARM_GOLD,
+              alpha=0.88 * vis, anchor=(1.0, 0.5), tracking=2)
+    draw_text(c, "Q.E.D.", hub_xy[0], hub_xy[1] + 38, size=14, kind="mono", col=WARM_GOLD,
+              alpha=(0.70 + 0.28 * hit_power) * vis, tracking=3, glow=0.35)
 
 
 # Precompute EXACT real complex trajectory of zeta(1/2 + it) for t in [0.5, 52.0] via Borwein/Dirichlet eta series!

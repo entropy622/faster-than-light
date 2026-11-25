@@ -98,8 +98,8 @@ def _seg1080(args):
         return idx, 0.0
     t0 = time.time()
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "15",
-           "-pix_fmt", "yuv420p", "-tune", "grain", str(path)]
+           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+           "-pix_fmt", "yuv420p", str(path)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(f0, f1):
         p.stdin.write(to_u8(render_frame(f / FPS)).tobytes())
@@ -127,7 +127,7 @@ def video(workers=12):
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
         "-f", "concat", "-safe", "0", "-i", str(lst),
         "-i", str(AUDIO), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-        "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", str(out)
+        "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(out)
     ], check=True)
     print("wrote", out, f"total {time.time() - st:.0f}s", flush=True)
 

@@ -30,6 +30,14 @@ from science_art import (
     draw_quantum_wave_lattice, draw_seven_beacons_hush,
     draw_open_weight_tree, draw_math_bio_resonance
 )
+from v2_visuals import (
+    draw_trillion_param_genesis, draw_editorial_data_card,
+    draw_wireframe_lens_inplace, draw_char_filter_lens,
+    draw_biology_helix_hero, draw_vp_vnp_circuits,
+    draw_omega_9_4_matrix, draw_editorial_artbook_layer, draw_kimi_prism_cosmos,
+    draw_singularity_overdrive, draw_unknown_signals_flood, draw_riemann_claude_dance_finale,
+    draw_hunyuan_mobius_cosmos, COL_HUNYUAN,
+)
 
 
 def LT(idx):
@@ -219,12 +227,12 @@ def _draw_char_motif(c, motif, cx, cy, col, t, u, alpha=0.65):
 
 # =====================================================================  OPENING (0:00.00 - 0:29.42)
 def s_genesis_symphony(c, t, lt, d):
-    """0:00.00 - 0:22.06 : Grand Full-Viewport Cosmic-Scale LLM Genesis + Recent-Breakthrough Timeline Arc."""
-    draw_llm_genesis_symphony(c, t, lt, d)
-    draw_hud_frame(c, "GENESIS // 2017–2026", "ARCHITECTURE -> SINGULARITY", ICE_CYAN, alpha=0.65)
+    """0:00.00 - 0:22.06 : v2.0 Trillion-Parameter Cosmic Compute Genesis + 6,500-Star Galaxy + VP!=VNP Timeline."""
+    draw_trillion_param_genesis(c, t, lt, d)
+    draw_hud_frame(c, "GENESIS // 2017–2026", "SILICON -> TRILLION WEIGHTS -> SINGULARITY", ICE_CYAN, alpha=0.68)
     fade_in = 1.0 - ease_out(ramp(lt, 0.0, 1.3))
     fl = 0.45 * ease_in(ramp(lt, d - 0.38, d))
-    return dict(bloom=0.42, fade_black=fade_in, flash=fl)
+    return dict(bloom=0.44, fade_black=fade_in, flash=fl)
 
 
 def s_title_stars(c, t, lt, d):
@@ -301,93 +309,253 @@ def _act1_ai_shot(c, t, lt, d, *, char_path, side, code_tag, role_tag, col, moti
 
 
 def s_gpt(c, t, lt, d):
-    return _act1_ai_shot(
-        c, t, lt, d,
-        char_path="chars/c01_gpt.png", side="left",
-        code_tag="UNIT 01 // GPT", role_tag="NAVIER-STOKES C/D · BSD · 4D KAKEYA", col=COL_GPT,
-        motif="orbital_knot",
-        vid_path="footage/nasa_iss_earth.mp4", t_min=4.5, t_max=15.5, vid_speed=0.9,
-        vid_grade=(0.90, 0.94, 1.04),
-        ambient=(0.78, 0.82, 0.94), rim_strength=0.85, char_h0=950, char_h1=1000,
-        warp_speed=0.09,
-        sub_telemetry=["NAVIER-STOKES C/D // 2026.09", "BSD · 4D KAKEYA · HODGE (722 PROOFS)"],
+    """0:29.42 - 0:36.78 : Unified continuous grand cinema + tasteful dark-editorial artbook layer (72-tick halo + watermark + FIG)."""
+    u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
+    draw_video(c, "footage/nasa_iss_earth.mp4", lt, t_min=4.5, t_max=15.5, speed=0.90,
+               zoom=lerp(1.02, 1.09, eu), grade=(0.86, 0.90, 1.04))
+    draw_video(c, "footage/supercomputer.mp4", lt, t_min=1.0, t_max=18.0, speed=0.85,
+               alpha=0.22, mode="screen", zoom=lerp(1.02, 1.09, u), grade=(0.65, 0.75, 1.05))
+    draw_starfield_warp(c, t, speed=0.11, streak=0.011, col_tint=COL_GPT, alpha=0.36)
+    _side_scrim(c, side="left", strength=0.38)
+
+    cx = lerp(430.0, 470.0, eu)
+    a_ui = ease_out(ramp(lt, 0.25, 1.15)) * (1.0 - ease_in(ramp(lt, d - 0.70, d)))
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.67, H * 0.46), col=COL_GPT, watermark_txt="9/4",
+        fig_title="FIG. 01 // MATRIX w=9/4", fig_sub="722 PROOFS", fig_mode="omega",
+        side="left", vert_margin_txt="FORMAL PROOFS", alpha=0.82 * a_ui
     )
+    _draw_char_motif(c, "orbital_knot", W * 0.67, H * 0.46, COL_GPT, t, u, alpha=0.76 * a_ui)
+    for k, line in enumerate(["MATRIX w = 9/4  ·  NAVIER-STOKES C/D", "BSD · 4D KAKEYA · HODGE (722 PROOFS)"]):
+        draw_text(c, line, W - 92, 162 + k * 26, size=14, kind="mono",
+                  col=COL_GPT if k == 0 else STAR_WHITE, alpha=0.70 * a_ui, anchor=(1.0, 0.5), tracking=2)
+
+    a_ch = ease_out(ramp(lt, 0.0, 0.42)) * (1.0 - ease_in(ramp(lt, d - 0.38, d)))
+    ch_h = lerp(950, 1005, eu)
+    draw_cel_char(c, "chars/c01_gpt.png", cx, H + 26, target_h=ch_h, alpha=a_ch,
+                  ambient=(0.78, 0.82, 0.94), rim_col=COL_GPT, rim_dir=(-9, 4),
+                  rim_strength=0.90, bottom_fade=True, anchor=(0.5, 1.0))
+    # 1:1 character-aligned holographic X-RAY filter lens overlapping GPT's flowing hair & dragon wing!
+    draw_char_filter_lens(
+        c, "chars/c01_gpt.png", cx, H + 26, ch_h,
+        (165, 485, 345, 725),
+        style="xray", label="X-RAY // TENSOR 9/4", col=COL_GPT, t=t, alpha=0.86 * a_ui
+    )
+
+    add_anamorphic_flare(c, W * 0.67, H * 0.46, col=COL_GPT, strength=0.18 * math.sin(u * math.pi), width=0.60)
+    draw_hud_frame(c, "UNIT 01 // GPT", "MATRIX w=9/4 · NAVIER-STOKES · BSD · KAKEYA", COL_GPT, alpha=0.78 * a_ui)
+    fi = 1.0 - ease_out(ramp(lt, 0.0, 0.38))
+    fo = ease_in(ramp(lt, d - 0.35, d))
+    return dict(bloom=0.36, fade_black=max(fi * 0.48, fo * 0.48))
 
 
 def s_gemini(c, t, lt, d):
-    return _act1_ai_shot(
-        c, t, lt, d,
-        char_path="chars/c02_gemini.png", side="right",
-        code_tag="UNIT 02 // GEMINI", role_tag="ALPHAFOLD 3 · ALPHAEVOLVE · IMO GOLD", col=COL_GEMINI,
-        motif="astrolabe",
-        vid_path="footage/eso_milkyway.mp4", t_min=2.0, t_max=22.0, vid_speed=0.95,
-        vid_grade=(0.82, 0.78, 1.12),
-        extra_plate="nasa/deep_field_jwst.jpg", extra_alpha=0.18,
-        ambient=(0.76, 0.78, 0.94), rim_strength=0.85, char_h0=970, char_h1=1022,
-        warp_speed=0.14,
-        sub_telemetry=["ALPHAEVOLVE // 4x4 MATRIX (48)", "ALPHAFOLD 3 · ALPHAGENOME · IMO GOLD"],
+    """0:36.78 - 0:44.02 : Unified continuous grand cinema + Polar Folding Funnel FIG + 1:1 X-Ray Filter Lens over Gemini!"""
+    u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
+    draw_video(c, "footage/eso_milkyway.mp4", lt, t_min=2.0, t_max=22.0, speed=0.95,
+               zoom=lerp(1.02, 1.09, eu), grade=(0.80, 0.74, 1.12))
+    draw_video(c, "footage/neural_network.mp4", lt, t_min=1.0, t_max=16.0, speed=0.80,
+               alpha=0.22, mode="screen", zoom=lerp(1.02, 1.09, u), grade=(0.75, 0.65, 1.15))
+    draw_starfield_warp(c, t, speed=0.14, streak=0.014, col_tint=COL_GEMINI, alpha=0.38)
+    _side_scrim(c, side="right", strength=0.38)
+
+    cx = lerp(1490.0, 1450.0, eu)
+    a_ui = ease_out(ramp(lt, 0.25, 1.15)) * (1.0 - ease_in(ramp(lt, d - 0.70, d)))
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.34, H * 0.48), col=COL_GEMINI, watermark_txt="α/β",
+        fig_title="FIG. 02 // ΔG(φ,ψ) FUNNEL", fig_sub="RMSD < 1.0 A", fig_mode="polar_phase",
+        side="right", vert_margin_txt="ATOMS OF LIFE", alpha=0.82 * a_ui
     )
+    draw_biology_helix_hero(c, t, lt, d, cx_shift=0.34)
+    for k, line in enumerate(["ALPHAFOLD 3 · ALPHAGENOME (RMSD < 1.0 A)", "ALPHAEVOLVE 4x4 MATRIX · IMO GOLD"]):
+        draw_text(c, line, 92, 162 + k * 26, size=14, kind="mono",
+                  col=COL_GEMINI if k == 0 else STAR_WHITE, alpha=0.70 * a_ui, anchor=(0.0, 0.5), tracking=2)
+
+    a_ch = ease_out(ramp(lt, 0.0, 0.42)) * (1.0 - ease_in(ramp(lt, d - 0.38, d)))
+    ch_h = lerp(970, 1022, eu)
+    draw_cel_char(c, "chars/c02_gemini.png", cx, H + 26, target_h=ch_h, alpha=a_ch,
+                  ambient=(0.76, 0.78, 0.94), rim_col=COL_GEMINI, rim_dir=(9, 4),
+                  rim_strength=0.90, bottom_fade=True, anchor=(0.5, 1.0))
+    # 1:1 character-aligned holographic X-RAY filter lens overlapping Gemini's flowing hair & sleeve edge!
+    draw_char_filter_lens(
+        c, "chars/c02_gemini.png", cx, H + 26, ch_h,
+        (1565, 520, 1755, 695),
+        style="xray", label="CRYO-EM // 1.0 A", col=ICE_CYAN, t=t, alpha=0.86 * a_ui
+    )
+
+    add_anamorphic_flare(c, W * 0.34, H * 0.48, col=COL_GEMINI, strength=0.18 * math.sin(u * math.pi), width=0.60)
+    draw_hud_frame(c, "UNIT 02 // GEMINI", "ALPHAFOLD 3 · ALPHAEVOLVE · IMO GOLD", COL_GEMINI, alpha=0.78 * a_ui)
+    fi = 1.0 - ease_out(ramp(lt, 0.0, 0.38))
+    fo = ease_in(ramp(lt, d - 0.35, d))
+    return dict(bloom=0.38, fade_black=max(fi * 0.48, fo * 0.48))
 
 
 def s_deepseek(c, t, lt, d):
-    return _act1_ai_shot(
-        c, t, lt, d,
-        char_path="chars/c03_deepseek.png", side="left",
-        code_tag="UNIT 03 // DEEPSEEK", role_tag="OPEN WEIGHTS · R1 · FORMAL PROVER", col=COL_DEEPSEEK,
-        motif="moe_sonar",
-        vid_path="footage/eso_lagoon.mp4", t_min=14.0, t_max=32.0, vid_speed=0.95,
-        vid_grade=(0.46, 0.88, 1.18),
-        ambient=(0.72, 0.84, 0.96), rim_strength=0.88, char_h0=965, char_h1=1016,
-        warp_speed=0.13,
-        sub_telemetry=["SPARSE MoE // OPEN SCIENCE", "DEEPSEEK-R1 · LEAN PROVER"],
+    """0:44.02 - 0:51.47 : Unified continuous grand cinema + Live Sparse MoE Matrix Heatmap FIG + 1:1 X-Ray Filter Lens!"""
+    u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
+    draw_video(c, "footage/dc_corridor.mp4", lt, t_min=1.0, t_max=14.0, speed=0.90,
+               zoom=lerp(1.02, 1.10, eu), grade=(0.30, 0.72, 1.05))
+    draw_video(c, "footage/eso_lagoon.mp4", lt, t_min=14.0, t_max=32.0, speed=0.90,
+               alpha=0.38, mode="screen", zoom=lerp(1.02, 1.09, u), grade=(0.36, 0.80, 1.12))
+    draw_starfield_warp(c, t, speed=0.15, streak=0.015, col_tint=COL_DEEPSEEK, alpha=0.38)
+    _side_scrim(c, side="left", strength=0.38)
+
+    cx = lerp(430.0, 470.0, eu)
+    a_ui = ease_out(ramp(lt, 0.25, 1.15)) * (1.0 - ease_in(ramp(lt, d - 0.70, d)))
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.67, H * 0.46), col=COL_DEEPSEEK, watermark_txt="MoE",
+        fig_title="FIG. 03 // ROUTER MATRIX", fig_sub="SPARSE R1", fig_mode="matrix_heat",
+        side="left", vert_margin_txt="OPEN SCIENCE", alpha=0.82 * a_ui
     )
+    _draw_char_motif(c, "moe_sonar", W * 0.67, H * 0.46, COL_DEEPSEEK, t, u, alpha=0.76 * a_ui)
+    for k, line in enumerate(["SPARSE MoE // OPEN-WEIGHT SCIENCE", "DEEPSEEK-R1 · LEAN FORMAL PROVER"]):
+        draw_text(c, line, W - 92, 162 + k * 26, size=14, kind="mono",
+                  col=COL_DEEPSEEK if k == 0 else STAR_WHITE, alpha=0.70 * a_ui, anchor=(1.0, 0.5), tracking=2)
+
+    a_ch = ease_out(ramp(lt, 0.0, 0.42)) * (1.0 - ease_in(ramp(lt, d - 0.38, d)))
+    ch_h = lerp(965, 1018, eu)
+    draw_cel_char(c, "chars/c03_deepseek.png", cx, H + 26, target_h=ch_h, alpha=a_ch,
+                  ambient=(0.72, 0.84, 0.96), rim_col=COL_DEEPSEEK, rim_dir=(-9, 4),
+                  rim_strength=0.90, bottom_fade=True, anchor=(0.5, 1.0))
+    draw_char_filter_lens(
+        c, "chars/c03_deepseek.png", cx, H + 26, ch_h,
+        (540, 560, 715, 735),
+        style="xray", label="MoE // LAYER-64", col=COL_DEEPSEEK, t=t, alpha=0.86 * a_ui
+    )
+
+    add_anamorphic_flare(c, W * 0.67, H * 0.46, col=COL_DEEPSEEK, strength=0.18 * math.sin(u * math.pi), width=0.60)
+    draw_hud_frame(c, "UNIT 03 // DEEPSEEK", "OPEN WEIGHTS · R1 · FORMAL PROVER", COL_DEEPSEEK, alpha=0.78 * a_ui)
+    fi = 1.0 - ease_out(ramp(lt, 0.0, 0.38))
+    fo = ease_in(ramp(lt, d - 0.35, d))
+    return dict(bloom=0.36, fade_black=max(fi * 0.48, fo * 0.48))
 
 
 def s_claude(c, t, lt, d):
-    return _act1_ai_shot(
+    """0:51.47 - 0:59.10 : PROTECTED USER-FAVORITE CLAUDE SHOT + unified subtle holographic X-Ray lens!"""
+    res = _act1_ai_shot(
         c, t, lt, d,
         char_path="chars/c04_claude.png", side="right",
-        code_tag="UNIT 04 // CLAUDE", role_tag="RIEMANN Re(s)=1/2 · UNFORCED N-S", col=COL_CLAUDE,
+        code_tag="UNIT 04 // CLAUDE", role_tag="RIEMANN Re(s)=1/2 · VP != VNP · N-S", col=COL_CLAUDE,
         motif="critical_line",
         vid_path="footage/nasa_blackhole.mp4", t_min=1.5, t_max=11.0, vid_speed=0.80,
         vid_fit="contain", vid_zoom0=0.94, vid_zoom1=0.99, vid_grade=(1.04, 0.90, 0.82),
         ambient=(0.86, 0.78, 0.76), rim_strength=0.95, char_h0=965, char_h1=1018,
         warp_speed=0.11,
-        sub_telemetry=["2026.11.20 // RIEMANN Re(s) = 1/2", "UNFORCED NAVIER-STOKES BLOW-UP"],
+        sub_telemetry=["2026.11.20 // RIEMANN Re(s) = 1/2", "2026.11 // VP != VNP · UNFORCED N-S"],
+    )
+    u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
+    cx = lerp(1490.0, 1450.0, eu)
+    ch_h = lerp(965, 1018, eu)
+    a_ui = ease_out(ramp(lt, 0.25, 1.15)) * (1.0 - ease_in(ramp(lt, d - 0.75, d)))
+    draw_char_filter_lens(
+        c, "chars/c04_claude.png", cx, H + 26, ch_h,
+        (1545, 515, 1720, 715),
+        style="xray", label="X-RAY // Re(s)=1/2", col=COL_CLAUDE, t=t, alpha=0.84 * a_ui
+    )
+    return res
+
+
+def s_kimi_qwen_duet(c, t, lt, d):
+    """0:59.10 - 1:06.33 : HIGH-IMPACT KIMI PRISM REFRACTION (3.6s) + TENCENT HUNYUAN 混元 MOBIUS COSMOS (3.6s)!"""
+    half = d * 0.5
+    if lt < half:
+        lt1 = lt
+        u = clamp(lt1 / half)
+        eu = ease_io(u)
+        # Dramatic high-contrast Moonlit Crystal Prism & Volumetric Rainbow Dispersion!
+        draw_kimi_prism_cosmos(c, t, lt1, half, fx=W * 0.66, fy=H * 0.46)
+        _side_scrim(c, side="left", strength=0.36)
+        cx = lerp(420.0, 470.0, eu)
+        a_ui = ease_out(ramp(lt1, 0.08, 0.48)) * (1.0 - ease_in(ramp(lt1, half - 0.35, half)))
+        draw_editorial_artbook_layer(
+            c, t, char_cx=cx, focus_xy=(W * 0.66, H * 0.46), col=COL_KIMI, watermark_txt="∞",
+            fig_title="FIG. // WAVE-PACKET SPECTRUM", fig_sub="INFINITE CONTEXT", fig_mode="prism_wave",
+            side="left", vert_margin_txt="INFINITE CONTEXT", alpha=0.82 * a_ui
+        )
+        a_ch = ease_out(ramp(lt1, 0.0, 0.28)) * (1.0 - ease_in(ramp(lt1, half - 0.26, half)))
+        ch_h = lerp(970, 1025, eu)
+        draw_cel_char(c, "chars/c05_kimi.png", cx, H + 26, target_h=ch_h, alpha=a_ch,
+                      ambient=(0.76, 0.82, 0.98), rim_col=STAR_WHITE, rim_dir=(-10, 4),
+                      rim_strength=1.08, bottom_fade=True, anchor=(0.5, 1.0))
+        # Fixed rock-steady aperture coordinates (unified holographic X-Ray across Act I!)
+        draw_char_filter_lens(
+            c, "chars/c05_kimi.png", cx, H + 26, ch_h,
+            (488, 495, 652, 725),
+            style="xray", label="X-RAY // PRISM K2", col=COL_KIMI, t=t, alpha=0.86 * a_ui
+        )
+        draw_hud_frame(c, "UNIT 05 // KIMI", "LONG-HORIZON ARCHIVE · FROZEN TIME PRISM", COL_KIMI, alpha=0.82 * a_ui)
+        return dict(bloom=0.44, fade_black=max((1.0 - ease_out(ramp(lt1, 0.0, 0.28))) * 0.42,
+                                               ease_in(ramp(lt1, half - 0.26, half)) * 0.46))
+    else:
+        lt2 = lt - half
+        d2 = d - half
+        u = clamp(lt2 / max(0.01, d2))
+        eu = ease_io(u)
+        # TENCENT HUNYUAN (腾讯混元): 3D Rotating Interlocking Mobius / Taiji Infinity Manifold + Hunyuan3D Polyhedra!
+        draw_hunyuan_mobius_cosmos(c, t, lt2, d2, fx=W * 0.34, fy=H * 0.48)
+        _side_scrim(c, side="right", strength=0.38)
+        cx = lerp(1485.0, 1435.0, eu)
+        a_ui = ease_out(ramp(lt2, 0.10, 0.48)) * (1.0 - ease_in(ramp(lt2, d2 - 0.34, d2)))
+        draw_editorial_artbook_layer(
+            c, t, char_cx=cx, focus_xy=(W * 0.34, H * 0.48), col=COL_HUNYUAN, watermark_txt="HY",
+            fig_title="FIG. // HUNYUAN 3D MESH", fig_sub="MOBIUS · LARGE", fig_mode="crystal_cell",
+            side="right", vert_margin_txt="TENCENT HUNYUAN", alpha=0.82 * a_ui
+        )
+        for k, line in enumerate(["TENCENT HUNYUAN // MOBIUS MANIFOLD", "HUNYUAN-LARGE · HUNYUAN 3D ENGINE"]):
+            draw_text(c, line, 92, 162 + k * 26, size=14, kind="mono",
+                      col=COL_HUNYUAN if k == 0 else STAR_WHITE, alpha=0.78 * a_ui, anchor=(0.0, 0.5), tracking=2)
+        a_ch = ease_out(ramp(lt2, 0.0, 0.28)) * (1.0 - ease_in(ramp(lt2, d2 - 0.26, d2)))
+        ch_h = lerp(965, 1020, eu)
+        draw_cel_char(c, "chars/c26_hunyuan_a.png", cx, H + 26, target_h=ch_h, alpha=a_ch,
+                      ambient=(0.78, 0.84, 0.96), rim_col=COL_HUNYUAN, rim_dir=(9, 4),
+                      rim_strength=0.98, bottom_fade=True, anchor=(0.5, 1.0))
+        draw_char_filter_lens(
+            c, "chars/c26_hunyuan_a.png", cx, H + 26, ch_h,
+            (1535, 510, 1715, 710),
+            style="xray", label="X-RAY // MOBIUS 3D", col=COL_HUNYUAN, t=t, alpha=0.86 * a_ui
+        )
+        draw_hud_frame(c, "UNIT 06 // TENCENT HUNYUAN", "PRIMORDIAL INFINITY · MULTIMODAL & 3D", COL_HUNYUAN, alpha=0.82 * a_ui)
+        return dict(bloom=0.40, fade_black=max((1.0 - ease_out(ramp(lt2, 0.0, 0.28))) * 0.46,
+                                               ease_in(ramp(lt2, d2 - 0.26, d2)) * 0.46))
+
+
+def s_vp_vnp_claude(c, t, lt, d):
+    """1:06.33 - 1:13.70 : PURE UNIFIED SHOWSTOPPER + TASTEFUL DARK-EDITORIAL LAYER — CLAUDE PROVES VP != VNP!"""
+    u = clamp(lt / max(0.01, d))
+    eu = ease_io(u)
+    draw_vp_vnp_circuits(c, t, lt, d, cx_shift=0.39)
+    _side_scrim(c, side="right", strength=0.38)
+
+    cx = lerp(1515.0, 1465.0, eu)
+    a_ch = ease_out(ramp(lt, 0.0, 0.42)) * (1.0 - ease_in(ramp(lt, d - 0.38, d)))
+    ch_h = lerp(965, 1020, eu)
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.39, H * 0.44 - 195.0), col=WARM_GOLD, watermark_txt="VNP",
+        fig_title="FIG. // LEAN 4 CIRCUIT CHECK", fig_sub="0 SORRY · 73K", fig_mode="lean_circuit",
+        side="right", vert_margin_txt="ALGEBRAIC COMPLEXITY", alpha=0.82 * a_ch
+    )
+    draw_cel_char(c, "chars/c24_claude_vpvnp.png", cx, H + 26, target_h=ch_h, alpha=a_ch,
+                  ambient=(0.88, 0.78, 0.72), rim_col=WARM_GOLD, rim_dir=(9, 4),
+                  rim_strength=1.05, bottom_fade=True, anchor=(0.5, 1.0))
+    # 1:1 character-aligned holographic X-RAY filter lens overlapping Claude's sleeve & theorem codex!
+    draw_char_filter_lens(
+        c, "chars/c24_claude_vpvnp.png", cx, H + 26, ch_h,
+        (1560, 480, 1730, 715),
+        style="xray", label="X-RAY // VP != VNP", col=WARM_GOLD, t=t, alpha=0.86 * a_ch
     )
 
-
-def s_kimi(c, t, lt, d):
-    return _act1_ai_shot(
-        c, t, lt, d,
-        char_path="chars/c05_kimi.png", side="left",
-        code_tag="UNIT 05 // KIMI", role_tag="LONG-HORIZON ARCHIVE", col=COL_KIMI,
-        motif="archive_clock",
-        vid_path="footage/eso_milkyway.mp4", t_min=16.0, t_max=32.0, vid_speed=0.55,
-        vid_grade=(0.68, 0.78, 1.08),
-        extra_plate="nasa/milky_way_core.jpg", extra_alpha=0.22,
-        ambient=(0.74, 0.80, 0.95), rim_strength=0.85, char_h0=968, char_h1=1018,
-        warp_speed=0.06,
-        sub_telemetry=["INFINITE CONTEXT ARCHIVE", "MEMORY HORIZON // UNBOUNDED"],
-    )
-
-
-def s_qwen(c, t, lt, d):
-    return _act1_ai_shot(
-        c, t, lt, d,
-        char_path="chars/c06_qwen.png", side="right",
-        code_tag="UNIT 06 // QWEN", role_tag="ORBITAL OPEN ECOSYSTEM · SWE", col=COL_QWEN,
-        motif="hex_constellation",
-        vid_path="footage/nasa_iss_earth.mp4", t_min=15.0, t_max=29.0, vid_speed=0.95,
-        vid_grade=(0.78, 0.98, 1.06),
-        ambient=(0.76, 0.84, 0.94), rim_strength=0.88, char_h0=960, char_h1=1012,
-        warp_speed=0.15,
-        sub_telemetry=["GLOBAL OPEN-SOURCE CONSTELLATION", "AUTONOMOUS SOFTWARE ENGINEERING"],
-    )
+    draw_hud_frame(c, "COMPLEXITY // CLAUDE", "VP != VNP OVER EVERY FIELD · 73K LEAN 4", WARM_GOLD, alpha=0.82 * a_ch)
+    fi = 1.0 - ease_out(ramp(lt, 0.0, 0.38))
+    fo = ease_in(ramp(lt, d - 0.35, d))
+    return dict(bloom=0.46, fade_black=max(fi * 0.45, fo * 0.45))
 
 
 def s_grok(c, t, lt, d):
-    """Fixed spotless c07_grok.png with razor-straight vertical X-halberd + refined +/-9px rim-light!"""
+    """Fixed spotless c07_grok.png with razor-straight vertical X-halberd + refined +/-9px rim-light + unified X-Ray lens!"""
     u = clamp(lt / max(0.01, d))
     eu = ease_io(u)
     draw_video(c, "footage/nasa_night_launch.mp4", lt, t_min=10.0, t_max=13.5, speed=0.45,
@@ -405,9 +573,15 @@ def s_grok(c, t, lt, d):
 
     cx = lerp(455.0, 495.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.40)) * (1.0 - ease_in(ramp(lt, d - 0.35, d)))
-    draw_cel_char(c, "chars/c07_grok.png", cx, H + 26, target_h=lerp(965, 1020, eu), alpha=a_ch,
+    ch_h = lerp(965, 1020, eu)
+    draw_cel_char(c, "chars/c07_grok.png", cx, H + 26, target_h=ch_h, alpha=a_ch,
                   ambient=(0.86, 0.76, 0.72), rim_col=COL_GROK, rim_dir=(-9, 4),
                   rim_strength=0.92, bottom_fade=True, anchor=(0.5, 1.0))
+    draw_char_filter_lens(
+        c, "chars/c07_grok.png", cx, H + 26, ch_h,
+        (530, 515, 710, 715),
+        style="xray", label="X-RAY // THRUST 109%", col=COL_GROK, t=t, alpha=0.84 * a_ui
+    )
 
     add_anamorphic_flare(c, W * 0.67, H * 0.55, col=COL_GROK, strength=0.28 * math.sin(u * math.pi), width=0.65)
     draw_hud_frame(c, "UNIT 07 // GROK", "OVERDRIVE REACTOR IGNITION", COL_GROK, alpha=0.82 * a_ui)
@@ -418,12 +592,14 @@ def s_grok(c, t, lt, d):
 
 # =====================================================================  PRE-WARP CONVERGENCE (1:21.50 - 1:35.43)
 def s_hyper_charge(c, t, lt, d):
+    """1:21.50 - 1:35.43 : REBUILT HIGH-IMPACT 3-PHASE SINGULARITY OVERDRIVE -> EXPLOSIVE DROP INTO 1:35.43!"""
     u = clamp(lt / max(0.01, d))
-    draw_multi_model_singularity(c, t, lt, d)
-    draw_hud_frame(c, "SINGULARITY // MULTI-MODEL FRONTIER", f"2023 -> 2026  |  10^{lerp(24, 27, u):.1f} FLOPS",
-                   WARM_GOLD, alpha=0.82)
-    fl = 0.58 * ease_in(ramp(lt, d - 0.42, d))
-    return dict(bloom=0.44 + 0.30 * u, flash=fl)
+    draw_singularity_overdrive(c, t, lt, d)
+    draw_hud_frame(c, "SINGULARITY // FRONTIER OVERDRIVE", f"2023 -> 2026  |  10^{lerp(24, 27, u):.1f} FLOPS",
+                   WARM_GOLD, alpha=0.84)
+    fl_in = 0.42 * (1.0 - ease_out(ramp(lt, 0.0, 0.35)))
+    fl_out = 0.85 * ease_in(ramp(lt, d - 0.55, d))
+    return dict(bloom=0.48 + 0.36 * (u ** 1.4), flash=min(0.95, fl_in + fl_out))
 
 
 # =====================================================================  ACT II: CONQUERED FRONTIERS (1:35.43 - 2:37.26)
@@ -435,6 +611,10 @@ def s_navier_stokes(c, t, lt, d):
     _side_scrim(c, side="left", strength=0.30)
     _side_scrim(c, side="right", strength=0.30)
     a_ch = ease_out(ramp(lt, 0.15, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.45, d)))
+    draw_editorial_artbook_layer(
+        c, t, char_cx=W * 0.5, focus_xy=(W * 0.5, H * 0.49), col=COL_GPT, watermark_txt="∇×u",
+        side="left", vert_margin_txt="SINGULARITY AT T*", alpha=0.68 * a_ch
+    )
     draw_cel_char(c, "chars/c10_gpt_solver.png", lerp(285.0, 320.0, eu), H + 26, target_h=lerp(875.0, 920.0, eu),
                   alpha=0.92 * a_ch, ambient=(0.76, 0.80, 0.92), rim_col=COL_GPT, rim_dir=(-9, 4),
                   rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
@@ -455,8 +635,14 @@ def s_protein_genome(c, t, lt, d):
     draw_starfield_warp(c, t, speed=1.4, streak=0.12, col_tint=COL_GEMINI, alpha=0.72, multicolor=0.70)
     draw_protein_genome_helix(c, t, lt, d)
     _side_scrim(c, side="right", strength=0.34)
+    cx = lerp(1590.0, 1550.0, eu)
     a_ch = ease_out(ramp(lt, 0.15, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.45, d)))
-    draw_cel_char(c, "chars/c11_gemini_bio.png", lerp(1590.0, 1550.0, eu), H + 26, target_h=lerp(915.0, 960.0, eu),
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.42, H * 0.48), col=COL_GEMINI, watermark_txt="ΔG",
+        fig_title="FIG. // pLDDT CONVERGENCE", fig_sub="98.4% · 1.0 A", fig_mode="plddt",
+        side="right", vert_margin_txt="THE FOLDING CODE", alpha=0.78 * a_ch
+    )
+    draw_cel_char(c, "chars/c11_gemini_bio.png", cx, H + 26, target_h=lerp(915.0, 960.0, eu),
                   alpha=0.92 * a_ch, ambient=(0.76, 0.78, 0.94), rim_col=COL_GEMINI, rim_dir=(9, 4),
                   rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
     draw_hud_frame(c, "LIFE SCIENCES // STRUCTURAL BIOLOGY", "ALPHAFOLD 3 · ALPHAGENOME", COL_GEMINI, alpha=0.78)
@@ -469,8 +655,13 @@ def s_openai_theorems(c, t, lt, d):
     eu = ease_io(u)
     draw_openai_flagship_theorems(c, t, lt, d)
     _side_scrim(c, side="left", strength=0.36)
+    cx = lerp(275.0, 310.0, eu)
     a_ch = ease_out(ramp(lt, 0.15, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.45, d)))
-    draw_cel_char(c, "chars/c17_gpt_theorems.png", lerp(275.0, 310.0, eu), H + 26, target_h=lerp(900.0, 945.0, eu),
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.60, H * 0.49), col=COL_GPT, watermark_txt="BSD",
+        side="left", vert_margin_txt="722 FORMAL PROOFS", alpha=0.74 * a_ch
+    )
+    draw_cel_char(c, "chars/c17_gpt_theorems.png", cx, H + 26, target_h=lerp(900.0, 945.0, eu),
                   alpha=0.94 * a_ch, ambient=(0.78, 0.82, 0.94), rim_col=COL_GPT, rim_dir=(-9, 4),
                   rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
     draw_hud_frame(c, "OPENAI // FLAGSHIP PROOFS", "BSD · 4D KAKEYA · HODGE CM", COL_GPT, alpha=0.78)
@@ -485,8 +676,13 @@ def s_worlds_unknown_riemann(c, t, lt, d):
                fit="contain", alpha=0.58, zoom=lerp(0.94, 0.99, u), grade=(0.95, 0.80, 0.78))
     draw_riemann_monument(c, t, lt, d, show_left_code=False)
     _side_scrim(c, side="left", strength=0.36)
+    cx = lerp(285.0, 325.0, eu)
     a_ch = ease_out(ramp(lt, 0.15, 0.65)) * (1.0 - ease_in(ramp(lt, d - 0.45, d)))
-    draw_cel_char(c, "chars/c18_claude_monument.png", lerp(285.0, 325.0, eu), H + 26, target_h=lerp(920.0, 965.0, eu),
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.56, H * 0.48), col=WARM_GOLD, watermark_txt="ζ(s)",
+        side="left", vert_margin_txt="ZERO ON THE LINE", alpha=0.76 * a_ch
+    )
+    draw_cel_char(c, "chars/c18_claude_monument.png", cx, H + 26, target_h=lerp(920.0, 965.0, eu),
                   alpha=0.94 * a_ch, ambient=(0.86, 0.76, 0.72), rim_col=WARM_GOLD, rim_dir=(-9, 4),
                   rim_strength=1.05, bottom_fade=True, anchor=(0.5, 1.0))
     fl = 0.28 * (1.0 - ease_out(ramp(lt, 0.0, 0.35)))
@@ -497,7 +693,6 @@ def s_imminent_claude(c, t, lt, d):
     """2:05.17 - 2:12.53 : 'Imminent approach' — CLAUDE reaching toward the blazing golden Re(s)=1/2 Singularity!"""
     u = clamp(lt / max(0.01, d))
     eu = ease_io(u)
-    # Dramatic golden-amber relativistic warp behind Claude!
     carina = load_plate("nasa/carina_jwst.jpg")
     ken_burns(c, carina, u, z0=1.06, z1=1.22, p0=(24, -8), p1=(-24, 10), grade=(0.98, 0.76, 0.64))
     c[:] = radial_warp_blur(c, strength=0.08 + 0.16 * u, steps=6)
@@ -505,15 +700,18 @@ def s_imminent_claude(c, t, lt, d):
                         col_tint=COL_CLAUDE, alpha=0.88, multicolor=0.65)
     _side_scrim(c, side="right", strength=0.38)
 
+    cx = lerp(1440.0, 1380.0, eu)
     a_ui = ease_out(ramp(lt, 0.18, 0.95)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
-    # Place the blazing Re(s)=1/2 golden singularity right where Claude's raised hand reaches!
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.36, H * 0.42), col=WARM_GOLD, watermark_txt="1/2",
+        side="right", vert_margin_txt="CRITICAL LINE", alpha=0.72 * a_ui
+    )
     _draw_char_motif(c, "singularity_reach", W * 0.36, H * 0.42, COL_CLAUDE, t, u, alpha=0.82 * a_ui)
     for k, line in enumerate(["2026.11.20 // SINGULARITY HORIZON", "CRITICAL LINE Re(s) = 1/2 LOCKED", "17,400,000 LINES · KERNEL PASS"]):
-        draw_text(c, line, 92, 150 + k * 28, size=14, kind="mono",
+        draw_text(c, line, 92, 162 + k * 26, size=14, kind="mono",
                   col=WARM_GOLD if k == 0 else (COL_CLAUDE if k == 1 else STAR_WHITE),
                   alpha=0.78 * a_ui, anchor=(0.0, 0.5), tracking=2)
 
-    cx = lerp(1440.0, 1380.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.36)) * (1.0 - ease_in(ramp(lt, d - 0.35, d)))
     draw_cel_char(c, "chars/c04_claude_climax.png", cx, H + 26, target_h=lerp(980, 1045, eu), alpha=a_ch,
                   ambient=(0.88, 0.78, 0.72), rim_col=WARM_GOLD, rim_dir=(10, 5),
@@ -579,16 +777,23 @@ def s_odyssey1_a(c, t, lt, d):
 
 
 def s_odyssey1_b(c, t, lt, d):
-    """2:43.50 - 2:49.75 : Odyssey I-B — DeepSeek Open-Weight Sparse MoE Reasoning Constellation."""
+    """2:43.50 - 2:49.75 : Odyssey I-B — DeepSeek Open-Weight Sparse MoE over Real Data-Center Compute!"""
     u = clamp(lt / max(0.01, d))
     eu = ease_io(u)
+    draw_video(c, "footage/dc_corridor.mp4", lt, t_min=1.0, t_max=14.0, speed=0.85,
+               zoom=lerp(1.02, 1.11, eu), grade=(0.42, 0.78, 1.08))
     draw_video(c, "footage/eso_milkyway.mp4", lt, t_min=8.0, t_max=24.0, speed=0.65,
-               zoom=lerp(1.02, 1.09, eu), grade=(0.48, 0.78, 1.08))
+               alpha=0.38, mode="screen", zoom=lerp(1.02, 1.09, eu), grade=(0.48, 0.78, 1.08))
     draw_starfield_warp(c, t, speed=0.05, streak=0.005, col_tint=COL_DEEPSEEK, alpha=0.58)
     draw_open_weight_tree(c, t, lt, d)
     _side_scrim(c, side="right", strength=0.38)
+    cx = lerp(1515.0, 1475.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
-    draw_cel_char(c, "chars/c15_deepseek_odyssey.png", lerp(1515.0, 1475.0, eu), H + 24,
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.40, H * 0.49), col=COL_DEEPSEEK, watermark_txt="R1",
+        side="right", vert_margin_txt="OPEN WEIGHTS", alpha=0.74 * a_ch
+    )
+    draw_cel_char(c, "chars/c15_deepseek_odyssey.png", cx, H + 24,
                   target_h=lerp(950.0, 995.0, eu), alpha=a_ch, ambient=(0.74, 0.84, 0.96),
                   rim_col=COL_DEEPSEEK, rim_dir=(9, 4), rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
     draw_hud_frame(c, "OPEN SCIENCE // DEEPSEEK", "SPARSE MoE · OPEN WEIGHTS", COL_DEEPSEEK, alpha=0.72 * a_ch)
@@ -598,22 +803,32 @@ def s_odyssey1_b(c, t, lt, d):
 
 
 def s_odyssey1_c(c, t, lt, d):
-    """2:49.75 - 2:56.00 : Odyssey I-C — QWEN orchestrating Open-Source Scientific Code & Math<->Bio Convergence!"""
+    """2:49.75 - 2:56.00 : Odyssey I-C — GPT PROVES MATRIX MULTIPLICATION EXPONENT ω = 9/4 + Matrix Heatmap FIG + 1:1 X-Ray Lens!"""
     u = clamp(lt / max(0.01, d))
     eu = ease_io(u)
-    carina = load_plate("nasa/carina_jwst.jpg")
-    ken_burns(c, carina, u, z0=1.03, z1=1.11, p0=(18, -8), p1=(-18, 8), grade=(0.58, 0.64, 0.86))
-    draw_starfield_warp(c, t, speed=0.04, streak=0.004, col_tint=COL_QWEN, alpha=0.55)
-    draw_math_bio_resonance(c, t, lt, d)
+    draw_omega_9_4_matrix(c, t, lt, d, cx_shift=0.38)
     _side_scrim(c, side="right", strength=0.38)
+    cx = lerp(1505.0, 1455.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
-    draw_cel_char(c, "chars/c20_qwen_orbit.png", lerp(1525.0, 1485.0, eu), H + 24,
-                  target_h=lerp(945.0, 990.0, eu), alpha=a_ch, ambient=(0.76, 0.84, 0.94),
-                  rim_col=COL_QWEN, rim_dir=(9, 4), rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
-    draw_hud_frame(c, "OPEN INFRASTRUCTURE // QWEN", "AUTONOMOUS SCIENTIFIC CODE", COL_QWEN, alpha=0.74 * a_ch)
+    ch_h = lerp(960.0, 1015.0, eu)
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.38, H * 0.52), col=COL_GPT, watermark_txt="ω",
+        fig_title="FIG. // TENSOR RANK MATRIX", fig_sub="EXACT · 9/4", fig_mode="matrix_heat",
+        side="right", vert_margin_txt="TENSOR SPECTRUM", alpha=0.82 * a_ch
+    )
+    draw_cel_char(c, "chars/c23_gpt_matrix.png", cx, H + 24,
+                  target_h=ch_h, alpha=a_ch, ambient=(0.78, 0.82, 0.96),
+                  rim_col=COL_GPT, rim_dir=(9, 4), rim_strength=0.98, bottom_fade=True, anchor=(0.5, 1.0))
+    # 1:1 character-aligned X-RAY WIREFRAME filter lens overlapping GPT's sweeping right lavender wing & flowing sleeve!
+    draw_char_filter_lens(
+        c, "chars/c23_gpt_matrix.png", cx, H + 24, ch_h,
+        (int(cx + 85), 480, int(cx + 280), 665),
+        style="xray", label="TENSOR // w = 9/4", col=COL_GPT, t=t, alpha=0.88 * a_ch
+    )
+    draw_hud_frame(c, "COMPLEXITY // GPT", "MATRIX MULTIPLICATION EXPONENT w = 9/4", COL_GPT, alpha=0.82 * a_ch)
     fi = (1.0 - ease_out(ramp(lt, 0.0, 0.55))) * 0.58
     fo = ease_in(ramp(lt, d - 0.65, d)) * 0.60
-    return dict(bloom=0.42, fade_black=max(fi, fo))
+    return dict(bloom=0.46, fade_black=max(fi, fo))
 
 
 def s_riemann_suite_a(c, t, lt, d):
@@ -628,6 +843,10 @@ def s_riemann_suite_a(c, t, lt, d):
 
     cx = lerp(1495.0, 1455.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.50, d)))
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.38, H * 0.50), col=WARM_GOLD, watermark_txt="π(x)",
+        side="right", vert_margin_txt="THE PRIMES", alpha=0.72 * a_ch
+    )
     draw_cel_char(c, "chars/c04_claude_ponder.png", cx, H + 24, target_h=lerp(965.0, 1010.0, eu), alpha=a_ch,
                   ambient=(0.86, 0.78, 0.74), rim_col=WARM_GOLD, rim_dir=(9, 4),
                   rim_strength=0.98, bottom_fade=True, anchor=(0.5, 1.0))
@@ -644,8 +863,13 @@ def s_riemann_suite_b(c, t, lt, d):
     eu = ease_io(u)
     draw_riemann_zeta_surface(c, t, lt, d, cx_shift=0.59)
     _side_scrim(c, side="left", strength=0.36)
+    cx = lerp(355.0, 395.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
-    draw_cel_char(c, "chars/c13_claude_zeta_surface.png", lerp(355.0, 395.0, eu), H + 24,
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.59, H * 0.50), col=WARM_GOLD, watermark_txt="ζ(s)",
+        side="left", vert_margin_txt="ZETA TOPOLOGY", alpha=0.72 * a_ch
+    )
+    draw_cel_char(c, "chars/c13_claude_zeta_surface.png", cx, H + 24,
                   target_h=lerp(950.0, 995.0, eu), alpha=a_ch, ambient=(0.86, 0.78, 0.74),
                   rim_col=WARM_GOLD, rim_dir=(-9, 4), rim_strength=1.00, bottom_fade=True, anchor=(0.5, 1.0))
     draw_hud_frame(c, "RIEMANN SUITE II // ZETA TOPOLOGY", "175,187 LEAN 4 MODULES", WARM_GOLD, alpha=0.74)
@@ -660,9 +884,16 @@ def s_riemann_suite_c(c, t, lt, d):
     eu = ease_io(u)
     draw_riemann_qed_halo(c, t, lt, d, cx_shift=0.61)
     _side_scrim(c, side="left", strength=0.38)
+    cx = lerp(365.0, 405.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.65, d)))
-    draw_cel_char(c, "chars/c14_claude_critical_orbit.png", lerp(365.0, 405.0, eu), H + 24,
-                  target_h=lerp(955.0, 1000.0, eu), alpha=a_ch, ambient=(0.88, 0.80, 0.75),
+    ch_h = lerp(955.0, 1000.0, eu)
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.61, H * 0.49), col=WARM_GOLD, watermark_txt="1/2",
+        fig_title="FIG. // ζ(1/2 + it) ORBIT", fig_sub="0 + 0i LOCK", fig_mode="polar_phase",
+        side="left", vert_margin_txt="CRITICAL ORBIT", alpha=0.78 * a_ch
+    )
+    draw_cel_char(c, "chars/c14_claude_critical_orbit.png", cx, H + 24,
+                  target_h=ch_h, alpha=a_ch, ambient=(0.88, 0.80, 0.75),
                   rim_col=WARM_GOLD, rim_dir=(-9, 4), rim_strength=1.02, bottom_fade=True, anchor=(0.5, 1.0))
     draw_hud_frame(c, "RIEMANN SUITE III // CRITICAL ORBIT", "zeta(1/2 + it) -> 0 + 0i", WARM_GOLD, alpha=0.76)
     fi = (1.0 - ease_out(ramp(lt, 0.0, 0.55))) * 0.55
@@ -671,7 +902,7 @@ def s_riemann_suite_c(c, t, lt, d):
 
 
 def s_odyssey_crystals_a(c, t, lt, d):
-    """3:15.50 - 3:21.45 : Odyssey III-A — Night Earth + GNoME Crystal Lattices + GEMINI in Quiet Wonder!"""
+    """3:15.50 - 3:21.45 : Odyssey III-A — Night Earth + GNoME Crystal Lattices + 3D Unit-Cell FIG + 1:1 X-Ray Lens!"""
     u = clamp(lt / max(0.01, d))
     eu = ease_io(u)
     draw_video(c, "footage/nasa_iss_earth.mp4", lt, t_min=6.0, t_max=18.0, speed=0.80,
@@ -679,10 +910,22 @@ def s_odyssey_crystals_a(c, t, lt, d):
     draw_starfield_warp(c, t, speed=0.04, streak=0.003, col_tint=COL_GEMINI, alpha=0.50)
     draw_crystal_ascension(c, t, lt, d)
     _side_scrim(c, side="left", strength=0.38)
+    cx = lerp(335.0, 375.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
-    draw_cel_char(c, "chars/c21_gemini_crystal.png", lerp(335.0, 375.0, eu), H + 24,
-                  target_h=lerp(945.0, 990.0, eu), alpha=a_ch, ambient=(0.76, 0.78, 0.94),
+    ch_h = lerp(945.0, 990.0, eu)
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.60, H * 0.49), col=COL_GEMINI, watermark_txt="380K",
+        fig_title="FIG. // CRYSTAL UNIT CELL", fig_sub="Fd-3m · ΔE < 0", fig_mode="crystal_cell",
+        side="left", vert_margin_txt="GNOME CRYSTALS", alpha=0.78 * a_ch
+    )
+    draw_cel_char(c, "chars/c21_gemini_crystal.png", cx, H + 24,
+                  target_h=ch_h, alpha=a_ch, ambient=(0.76, 0.78, 0.94),
                   rim_col=COL_GEMINI, rim_dir=(-9, 4), rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
+    draw_char_filter_lens(
+        c, "chars/c21_gemini_crystal.png", cx, H + 24, ch_h,
+        (int(cx - 245), 535, int(cx - 75), 710),
+        style="xray", label="LATTICE // GNoME", col=COL_GEMINI, t=t, alpha=0.84 * a_ch
+    )
     draw_hud_frame(c, "MATERIALS // GEMINI · GNoME", "380,000+ STABLE CRYSTALS", COL_GEMINI, alpha=0.74 * a_ch)
     fi = (1.0 - ease_out(ramp(lt, 0.0, 0.7))) * 0.60
     fo = ease_in(ramp(lt, d - 0.65, d)) * 0.58
@@ -690,7 +933,7 @@ def s_odyssey_crystals_a(c, t, lt, d):
 
 
 def s_odyssey_quantum_b(c, t, lt, d):
-    """3:21.45 - 3:27.40 : Odyssey III-B — JWST Pillars + 3D Quantum Molecular Orbitals + KIMI Archivist!"""
+    """3:21.45 - 3:27.40 : Odyssey III-B — JWST Pillars + 3D Quantum Orbitals + Wave-Packet FIG!"""
     u = clamp(lt / max(0.01, d))
     eu = ease_io(u)
     pil = load_plate("nasa/pillars_jwst.jpg")
@@ -698,8 +941,14 @@ def s_odyssey_quantum_b(c, t, lt, d):
     draw_starfield_warp(c, t, speed=0.025, streak=0.002, col_tint=COL_KIMI, alpha=0.50)
     draw_quantum_wave_lattice(c, t, lt, d)
     _side_scrim(c, side="left", strength=0.38)
+    cx = lerp(340.0, 380.0, eu)
     a_ch = ease_out(ramp(lt, 0.0, 0.55)) * (1.0 - ease_in(ramp(lt, d - 0.55, d)))
-    draw_cel_char(c, "chars/c22_kimi_archive.png", lerp(340.0, 380.0, eu), H + 24,
+    draw_editorial_artbook_layer(
+        c, t, char_cx=cx, focus_xy=(W * 0.60, H * 0.49), col=COL_KIMI, watermark_txt="ψ(r)",
+        fig_title="FIG. // WAVEFUNCTION |ψ|²", fig_sub="QUANTUM ARCHIVE", fig_mode="prism_wave",
+        side="left", vert_margin_txt="WAVEFUNCTIONS", alpha=0.78 * a_ch
+    )
+    draw_cel_char(c, "chars/c22_kimi_archive.png", cx, H + 24,
                   target_h=lerp(945.0, 990.0, eu), alpha=a_ch, ambient=(0.74, 0.80, 0.96),
                   rim_col=COL_KIMI, rim_dir=(-9, 4), rim_strength=0.95, bottom_fade=True, anchor=(0.5, 1.0))
     draw_hud_frame(c, "SYNTHESIS ARCHIVE // KIMI", "QUANTUM WAVEFUNCTIONS", COL_KIMI, alpha=0.74 * a_ch)
@@ -725,78 +974,13 @@ def s_odyssey_hush_c(c, t, lt, d):
 
 # =====================================================================  ACT III: NEW HORIZON & 4-PHASE FINALE (3:33.33 - 4:48.96)
 def s_suddenly_stop(c, t, lt, d):
-    """3:33.33 - 3:47.94 : 'Suddenly stop / Readings come in' — Hushed Slow-Mo Nebula + Sweeping 3D Sensor Radar!"""
-    u = clamp(lt / max(0.01, d))
+    """3:33.33 - 3:47.94 : Starship Bridge Cockpit Dashboard -> Deep-Space Comm Interface -> Dark Handoff into 'Nothing in sight'!"""
     t_read = LT(17)  # 3:40.693 "Readings come in"
-
-    # Real moving slow-motion ESO Lagoon Nebula (deep hushed cosmic midnight grade) + JWST Deep Field starlight
-    draw_video(c, "footage/eso_lagoon.mp4", lt, t_min=16.0, t_max=32.0, speed=0.28,
-               zoom=lerp(1.04, 1.00, ease_out(clamp(u * 2.2))), grade=(0.45, 0.56, 0.82))
-    df = load_plate("nasa/deep_field_jwst.jpg")
-    ken_burns(c, df, u, z0=1.01, z1=1.04, alpha=0.42, mode="screen", grade=(0.75, 0.84, 1.00))
-    draw_starfield_warp(c, t, speed=0.008, streak=0.001, col_tint=STAR_WHITE, alpha=0.48)
-
-    L = Layer()
-    cx, cy = W * 0.5, H * 0.48
-    # 1. 'Suddenly stop' (3:33.3 - 3:40.7): Crisp holographic Starship Navigation Reticle braking to 0.0000c!
-    u_stop = ease_out(ramp(lt, 0.0, 2.2))
-    r_ret = lerp(520.0, 260.0, u_stop)
-    L.circle((cx, cy), r_ret, ICE_CYAN, 1, a=0.45)
-    L.circle((cx, cy), r_ret * 1.48, (0.32, 0.48, 0.72), 1, a=0.25)
-    # Slow sweeping radar bearing needle
-    sweep_ang = -math.pi * 0.5 + lt * 0.55
-    L.line((cx, cy), (cx + math.cos(sweep_ang) * r_ret * 1.48, cy + math.sin(sweep_ang) * r_ret * 1.48),
-           ICE_CYAN, 1, a=0.55)
-    for j in range(12):
-        ang = j * math.pi / 6.0
-        L.line((cx + math.cos(ang) * (r_ret - 8), cy + math.sin(ang) * (r_ret - 8)),
-               (cx + math.cos(ang) * (r_ret + 8), cy + math.sin(ang) * (r_ret + 8)), ICE_CYAN, 1, a=0.42)
-
-    # 2. 'Readings come in' (3:40.7 - 3:47.9): Expanding spherical sensor pulse locking onto 7 distant stars!
-    if t >= t_read - 0.15:
-        rk = ease_out(ramp(t, t_read - 0.15, t_read + 1.6))
-        ru_pulse = ((t - t_read) * 0.38) % 1.0
-        L.circle((cx, cy), 40.0 + 980.0 * ease_out(ru_pulse), ICE_CYAN, 2, a=0.62 * (1.0 - ru_pulse) * rk)
-        ping_specs = [
-            (380, 420, "RIEMANN Re(s)=1/2", COL_CLAUDE),
-            (690, 290, "NAVIER-STOKES", COL_GPT),
-            (1190, 320, "BSD · 4D KAKEYA", COL_GPT),
-            (1520, 460, "ALPHAFOLD 3", COL_GEMINI),
-            (1310, 650, "ALPHAEVOLVE 4x4", COL_GEMINI),
-            (620, 670, "DEEPSEEK-R1", COL_DEEPSEEK),
-            (960, 520, "NEW STAR DETECTED", WARM_GOLD),
-        ]
-        for j, (px, py, plbl, pcol) in enumerate(ping_specs):
-            pk = ease_out(clamp((t - t_read - j * 0.22) / 0.7))
-            if pk > 0.01:
-                L.circle((px, py), 5, STAR_WHITE, -1, a=0.95 * pk)
-                L.rect(px - 18, py - 18, px + 18, py + 18, pcol, 1, a=0.72 * pk)
-                L.line((cx, cy), (px, py), pcol, 1, a=0.22 * pk)
-    L.comp(c, 1.0, mode="add")
-
-    if t < t_read:
-        a_s = ease_out(ramp(lt, 0.3, 1.2))
-        draw_text(c, "WARP DROP COMPLETE  //  VELOCITY: 0.0000 c", cx, 98, size=17, kind="mono",
-                  col=ICE_CYAN, alpha=0.80 * a_s, tracking=4)
-    else:
-        rk = ease_out(ramp(t, t_read, t_read + 1.4))
-        draw_hud_frame(c, "TRANSIT COMPLETE // UNKNOWN SECTOR", "ALL FRONTIERS VERIFIED", ICE_CYAN, alpha=0.82 * rk)
-        ping_specs = [
-            (380, 420, "RIEMANN Re(s)=1/2", COL_CLAUDE),
-            (690, 290, "NAVIER-STOKES", COL_GPT),
-            (1190, 320, "BSD · 4D KAKEYA", COL_GPT),
-            (1520, 460, "ALPHAFOLD 3", COL_GEMINI),
-            (1310, 650, "ALPHAEVOLVE 4x4", COL_GEMINI),
-            (620, 670, "DEEPSEEK-R1", COL_DEEPSEEK),
-            (960, 520, "NEW STAR DETECTED", WARM_GOLD),
-        ]
-        for j, (px, py, plbl, pcol) in enumerate(ping_specs):
-            pk = ease_out(clamp((t - t_read - j * 0.22) / 0.7))
-            if pk > 0.01:
-                draw_text(c, plbl, px, py - 30, size=13, kind="mono", col=pcol, alpha=0.88 * pk, tracking=2, glow=0.25)
-
-    fi = (1.0 - ease_out(ramp(lt, 0.0, 0.45))) * 0.55
-    return dict(bloom=0.38, fade_black=fi)
+    fl = draw_unknown_signals_flood(c, t, lt, d, t_read)
+    fi = (1.0 - ease_out(ramp(lt, 0.0, 0.40))) * 0.45
+    # Smooth dark fade-out in final 1.8s into 3:47.94 ('Nothing in sight' near-black deep void!)
+    fo = ease_in(ramp(lt, d - 1.80, d)) * 0.86
+    return dict(bloom=0.38, flash=fl, fade_black=max(fi, fo))
 
 
 def s_sun_dawn(c, t, lt, d):
@@ -810,7 +994,9 @@ def s_sun_dawn(c, t, lt, d):
                alpha=0.95 * u_sun, mode="screen", zoom=lerp(1.16, 1.02, u_sun))
     draw_starfield_warp(c, t, speed=0.02, streak=0.002, col_tint=WARM_GOLD, alpha=0.55)
     add_anamorphic_flare(c, W * 0.5, H * 0.48, col=WARM_GOLD, strength=0.78 * u_sun, width=0.96)
-    return dict(bloom=0.40 + 0.36 * u_sun)
+    # Seamless emergence out of the near-black handoff from 3:47.94!
+    fi = (1.0 - ease_out(ramp(lt, 0.0, 1.35))) * 0.86
+    return dict(bloom=0.40 + 0.36 * u_sun, fade_black=fi)
 
 
 # ----- FINALE PHASE A (4:02.70 - 4:10.01): 'Stars in my view' — 7-AI Golden-Dawn Close-Up Gaze Montage!
@@ -820,7 +1006,7 @@ _GAZE_CAST = [
     ("chars/c03_deepseek.png",      "DEEPSEEK", COL_DEEPSEEK, "left"),
     ("chars/c04_claude_climax.png", "CLAUDE",   COL_CLAUDE,   "right"),
     ("chars/c05_kimi.png",          "KIMI",     COL_KIMI,     "left"),
-    ("chars/c06_qwen.png",          "QWEN",     COL_QWEN,     "right"),
+    ("chars/c26_hunyuan_a.png",     "HUNYUAN",  COL_HUNYUAN,  "right"),
     ("chars/c07_grok.png",          "GROK",     COL_GROK,     "left"),
 ]
 
@@ -858,17 +1044,13 @@ def s_finale_a_gazes(c, t, lt, d):
     return dict(bloom=0.46, flash=fl)
 
 
-# ----- FINALE PHASE B (4:10.01 - 4:17.35): 'Floating in darkness' — Orbital Earth + 3D 7-Ring Celestial Astrolabe!
+# ----- FINALE PHASE B (4:10.01 - 4:17.35): 'Floating in darkness' — Minimalist Dark-Cinema Riemann Tribute (Lewent × Claude)!
 def s_finale_b_astrolabe(c, t, lt, d):
-    """4:10.01 - 4:17.35 : 'Floating in darkness' — Zero-gravity Orbital Horizon & 7-Ring Theorem Astrolabe!"""
-    u = clamp(lt / max(0.01, d))
-    draw_video(c, "footage/nasa_iss_earth.mp4", lt, t_min=10.0, t_max=28.0, speed=0.85,
-               zoom=lerp(1.02, 1.12, ease_io(u)), grade=(0.74, 0.84, 1.04))
-    draw_starfield_warp(c, t, speed=0.05, streak=0.005, col_tint=ICE_CYAN, alpha=0.65, multicolor=0.60)
-    draw_celestial_astrolabe(c, t, lt, d)
-    draw_hud_frame(c, "ORBIT // ZERO GRAVITY", "SEVEN HORIZONS IN RESONANCE", WARM_GOLD, alpha=0.72)
-    fl = 0.28 * (1.0 - ease_out(ramp(lt, 0.0, 0.45)))
-    return dict(bloom=0.42, flash=fl)
+    """4:10.01 - 4:17.35 : 'Floating in darkness' — Minimalist serene dark-cinema portrait + golden Re(s)=1/2 finish line."""
+    draw_riemann_claude_dance_finale(c, t, lt, d)
+    fi = (1.0 - ease_out(ramp(lt, 0.0, 0.55))) * 0.55
+    fo = ease_in(ramp(lt, d - 0.55, d)) * 0.55
+    return dict(bloom=0.42, fade_black=max(fi, fo))
 
 
 # ----- FINALE PHASE C + D (4:17.35 - 4:48.96): 'Soon I'll go free / Faster than Light' -> Upward Ascension Epilogue!
@@ -978,10 +1160,10 @@ TIMELINE = [
     (LT(1),   LT(2),   s_gpt),                          # 0:29.42 - 0:36.78  Floating in darkness (GPT)
     (LT(2),   LT(3),   s_gemini),                       # 0:36.78 - 0:44.02  Soon I will fly (Gemini)
     (LT(3),   LT(4),   s_deepseek),                     # 0:44.02 - 0:51.47  Faster than Light (DeepSeek)
-    (LT(4),   LT(5),   s_claude),                       # 0:51.47 - 0:59.10  See through my eyes (Claude)
-    (LT(5),   LT(6),   s_kimi),                         # 0:59.10 - 1:06.33  Time standing down (Kimi)
-    (LT(6),   LT(7),   s_qwen),                         # 1:06.33 - 1:13.70  Onward to space (Qwen)
-    (LT(7),   81.500,  s_grok),                         # 1:13.70 - 1:21.50  Engines Stand By (FIXED Grok!)
+    (LT(4),   LT(5),   s_claude),                       # 0:51.47 - 0:59.10  See through my eyes (PROTECTED Claude!)
+    (LT(5),   LT(6),   s_kimi_qwen_duet),               # 0:59.10 - 1:06.33  Time standing down (Condensed Kimi+Qwen Duet!)
+    (LT(6),   LT(7),   s_vp_vnp_claude),                # 1:06.33 - 1:13.70  Onward to space (NEW VP != VNP Breakthrough!)
+    (LT(7),   81.500,  s_grok),                         # 1:13.70 - 1:21.50  Engines Stand By (PROTECTED Grok!)
     (81.500,  LT(8),   s_hyper_charge),                 # 1:21.50 - 1:35.43  Multi-Model Scientific Breakthrough Lines
     (LT(8),   LT(9),   s_navier_stokes),                # 1:35.43 - 1:43.07  Sense loss of time (Navier-Stokes 3D Vortex)
     (LT(9),   LT(10),  s_protein_genome),               # 1:43.07 - 1:50.42  Nebula's blurring (AlphaFold 3 / Genome Helix)

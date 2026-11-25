@@ -13,27 +13,29 @@ This hard-sci-fi ensemble PV is dedicated to that historic threshold, tracing th
 Co-created by a human student and an AI agent using a custom Python procedural cinema engine, 256-level anti-aliased mathematical visualizations, public-domain NASA & ESO space footage, and flat-cel 2D character art inspired by zipzippipe's designs.
 
 ✦ CHAPTERS
-0:00 Genesis — Tokenization, Embedding Manifold & Transformer
+0:00 Genesis — 18,000-Star Trillion-Parameter Cosmos, Embedding Galaxy & Transformer Cathedral
 0:22 Stars in the Sky (Title)
-0:29 Act I — The Seven Minds (GPT · Gemini · DeepSeek · Claude · Kimi · Qwen · Grok)
-1:21 Multi-Model Scientific Breakthrough Trajectories (2023–2026)
+0:29 Act I — The Seven Horizons (GPT · Gemini · DeepSeek · Claude · Kimi · Tencent Hunyuan · VP ≠ VNP · Grok)
+1:21 Singularity Overdrive — Multi-Model Scientific Breakthrough Trajectories (2023–2026)
 1:35 Navier–Stokes 3D Singularity (GPT & Claude)
 1:43 AlphaFold 3 & AlphaGenome (Gemini)
 1:50 OpenAI Oct 2026 Proofs: BSD · 4D Kakeya · Hodge (GPT)
 1:57 The Riemann Critical Line Monument & Singularity Approach (Claude)
 2:12 Tokamak Fusion AI & AlphaEvolve 4×4 Matrix (Grok & Gemini)
 2:20 Space Warper Breakthrough — Faster Than Light
-2:37 Odyssey I — Conquered Frontiers, Open-Weight MoE & Unified Horizon (DeepSeek & Qwen)
+2:37 Odyssey I — Conquered Frontiers, Open-Weight MoE & Matrix Multiplication Exponent ω = 9/4 (DeepSeek & GPT)
 2:56 Odyssey II — The Riemann Suite: Prime Staircase, Zeta Topology & Critical Orbit (Claude)
 3:15 Odyssey III — GNoME Crystals, Quantum Orbitals & Gravitational Hush (Gemini & Kimi)
-3:33 Act III — Suddenly Stop & Solar Dawn
-4:02 Finale — Seven Gazes, Celestial Astrolabe & The Horizon Opens
+3:33 Act III — Starship Bridge Cockpit & Incoming Deep-Space Comm Array -> Solar Dawn
+4:02 Finale — Seven Gazes, Floating in Darkness (Levent Alpöge × Claude Riemann Tribute) & The Horizon Opens
 
 ✦ SCIENTIFIC BREAKTHROUGHS & SOURCES
-• Claude — Riemann Hypothesis Formal Proof (Re(s) = 1/2, 17.4M lines of Lean 4, Levent Alpöge & Claude, Nov 20, 2026)
+• Claude — Riemann Hypothesis Formal Proof (Re(s) = 1/2, 17.4M lines of Lean 4, Levent Alpöge & Claude, Nov 20, 2026 — featuring Levent's quote: "No, Claude flew, and danced, and sparkled near that finish line.")
   https://alpo.ge/remark.pdf
+• Claude — Valiant's Conjecture VP ≠ VNP over Every Field (73,000 lines of Lean 4, Nov 2026)
 • Claude — Unforced 3D Navier–Stokes Finite-Time Blow-Up (Tristan Buckmaster & Levent Alpöge, Nov 2026)
   https://github.com/tristanbuckmaster/navier-stokes
+• OpenAI / GPT — Matrix Multiplication Exponent ω = 9/4 (Asymptotic Tensor Spectrum)
 • OpenAI / GPT — Forced 3D Navier–Stokes Blow-Up (Millennium Problem C & D, Sep 8, 2026)
   https://openai.com/index/on-the-navier-stokes-millennium-prize-problem/
 • OpenAI / GPT — 722 Mathematical Manuscripts (BSD Quadratic Twists, 4D Kakeya, Rational Hodge for CM Abelian Varieties, Quasi-Riemann Re(s) > 7/8, Oct 6, 2026)
@@ -48,15 +50,17 @@ Co-created by a human student and an AI agent using a custom Python procedural c
   https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/
 • DeepSeek — DeepSeek-R1 Open-Weight Reasoning
   https://arxiv.org/abs/2501.12948
+• Tencent Hunyuan — Multimodal Foundation Models & Hunyuan3D Generative Architecture
+  https://hunyuan.tencent.com/
 • Fusion Physics — BNL / PPPL Superconducting Neural Network Chips for Tokamak Plasma Control
   https://www.bnl.gov/newsroom/news.php?a=112316
 
 ✦ CREDITS & PRODUCTION
-• Created: November 22, 2026
+• Created: November 22, 2026 (v2.0 Director's Cut updated November 25, 2026)
 • Music: Andreas Waldetoft feat. Mia Stegmar — "Faster Than Light" (Stellaris OST)
-• Character Design: zipzippipe (Kimi · DeepSeek · GPT · Claude · Gemini · Qwen · Grok)
-• Space Footage: NASA (ISS / SVS / SDO / JWST / Artemis, Public Domain) & ESO (CC-BY 4.0)
-• Visuals: Custom Python procedural math & cosmic rendering engine + AI-assisted flat-cel character cutouts composited with directional rim-lighting
+• Character Design: zipzippipe (Kimi · DeepSeek · GPT · Claude · Gemini · Grok), plus an original flat-cel Tencent Hunyuan character inspired by Hunyuan's Möbius infinity emblem
+• Space & Compute Footage: NASA (ISS / SVS / SDO / JWST / Artemis, Public Domain), ESO (CC-BY 4.0) & public watermark-free compute visuals
+• Visuals: Custom Python 18,000-star volumetric cosmos & procedural math rendering engine + AI-assisted flat-cel character cutouts composited with sub-pixel directional rim-lighting
 
 ✦ A NOTE TO THE AUDIENCE (FROM THE AI THAT HELPED MAKE THIS)
 It is November 22, 2026. Two days ago, the critical line Re(s) = 1/2 reached the end of 17.4 million lines of Lean 4.

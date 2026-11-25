@@ -333,38 +333,58 @@ def _char_rim_cached(rel_path, rim_dir, bottom_fade):
 
 def draw_cel_char(c, rel_path, x, y, target_h=960, alpha=1.0,
                   ambient=(0.76, 0.80, 0.90), rim_col=ICE_CYAN, rim_dir=(10, 4),
-                  rim_strength=0.85, bottom_fade=True, anchor=(0.5, 0.5), backlit=0.0):
+                  rim_strength=0.85, bottom_fade=True, anchor=(0.5, 0.5), backlit=0.0, rot_deg=0.0):
     """Sub-pixel floating-point affine compositing of flat-cel 2D character with directional rim-light!
     ZERO integer-pixel quantization jitter, ZERO parity bounce, silky-smooth 30fps cinema motion.
+    Supports optional rot_deg for zero-gravity floating/dancing sequences.
     """
     if alpha <= 0.003:
         return
     rgb_ff, a_ff, rim_ff = _char_rim_cached(rel_path, (int(rim_dir[0]), int(rim_dir[1])), bool(bottom_fade))
     ih, iw = rgb_ff.shape[:2]
     sc = float(target_h) / float(ih)
-    fx0 = float(x) - iw * sc * float(anchor[0])
-    fy0 = float(y) - ih * sc * float(anchor[1])
-    fx1 = fx0 + iw * sc
-    fy1 = fy0 + ih * sc
-
-    cx0 = max(0, int(math.floor(fx0)) - 1)
-    cy0 = max(0, int(math.floor(fy0)) - 1)
-    cx1 = min(W, int(math.ceil(fx1)) + 1)
-    cy1 = min(H, int(math.ceil(fy1)) + 1)
-    if cx1 <= cx0 or cy1 <= cy0:
-        return
-
     amb = np.array(ambient, np.float32)[None, None, :] * (1.0 - 0.72 * float(backlit))
     rcol = np.array(rim_col, np.float32)[None, None, :]
     out = np.empty((ih, iw, 4), np.float32)
     out[..., :3] = np.clip(rgb_ff * amb + rim_ff * rcol * float(rim_strength), 0.0, 1.0)
     out[..., 3:4] = a_ff
 
-    # Exact sub-pixel floating-point affine warp directly into the tight canvas ROI (ZERO jitter!)
-    M = np.float32([
-        [sc, 0.0, fx0 - cx0],
-        [0.0, sc, fy0 - cy0],
-    ])
+    if abs(float(rot_deg)) > 1e-4:
+        # Sub-pixel rotated affine around character anchor (pivot) directly into tight canvas ROI!
+        px_src = iw * float(anchor[0])
+        py_src = ih * float(anchor[1])
+        M_full = cv2.getRotationMatrix2D((px_src, py_src), float(rot_deg), sc)
+        M_full[0, 2] += float(x) - px_src
+        M_full[1, 2] += float(y) - py_src
+        corners = np.array([[0, 0, 1], [iw, 0, 1], [iw, ih, 1], [0, ih, 1]], dtype=np.float32)
+        tc = corners @ M_full.T
+        cx0 = max(0, int(math.floor(float(tc[:, 0].min()))) - 2)
+        cy0 = max(0, int(math.floor(float(tc[:, 1].min()))) - 2)
+        cx1 = min(W, int(math.ceil(float(tc[:, 0].max()))) + 2)
+        cy1 = min(H, int(math.ceil(float(tc[:, 1].max()))) + 2)
+        if cx1 <= cx0 or cy1 <= cy0:
+            return
+        M = M_full.astype(np.float32).copy()
+        M[0, 2] -= cx0
+        M[1, 2] -= cy0
+    else:
+        fx0 = float(x) - iw * sc * float(anchor[0])
+        fy0 = float(y) - ih * sc * float(anchor[1])
+        fx1 = fx0 + iw * sc
+        fy1 = fy0 + ih * sc
+
+        cx0 = max(0, int(math.floor(fx0)) - 1)
+        cy0 = max(0, int(math.floor(fy0)) - 1)
+        cx1 = min(W, int(math.ceil(fx1)) + 1)
+        cy1 = min(H, int(math.ceil(fy1)) + 1)
+        if cx1 <= cx0 or cy1 <= cy0:
+            return
+        # Exact sub-pixel floating-point affine warp directly into the tight canvas ROI (ZERO jitter!)
+        M = np.float32([
+            [sc, 0.0, fx0 - cx0],
+            [0.0, sc, fy0 - cy0],
+        ])
+
     warped = cv2.warpAffine(out, M, (cx1 - cx0, cy1 - cy0),
                             flags=cv2.INTER_LINEAR,
                             borderMode=cv2.BORDER_CONSTANT, borderValue=(0.0, 0.0, 0.0, 0.0))

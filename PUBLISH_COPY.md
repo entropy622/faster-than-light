@@ -24,11 +24,11 @@
 
 ### ✦ 出场角色与片中致敬的科学突破及出处引用
 
-- **Claude** — 黎曼猜想（`Re(s) = 1/2`，1740 万行 Lean 4 形式化证明，2026.11.20）& 无外力三维 Navier-Stokes 有限时间爆破（2026.11）
-  - 黎曼猜想证明说明（Levent Alpöge & Claude）：https://alpo.ge/remark.pdf
+- **Claude** — 黎曼猜想（`Re(s) = 1/2`，1740 万行 Lean 4 形式化证明，2026.11.20）、Valiant 代数复杂度猜想 `VP ≠ VNP`（7.3 万行 Lean 4 形式化证明，2026.11）& 无外力三维 Navier-Stokes 有限时间爆破（2026.11）
+  - 黎曼猜想证明说明（Levent Alpöge & Claude，片尾引用 *"No, Claude flew, and danced, and sparkled near that finish line."*）：https://alpo.ge/remark.pdf
   - 无外力 Navier-Stokes 证明仓库（Tristan Buckmaster & Levent Alpöge）：https://github.com/tristanbuckmaster/navier-stokes
 
-- **GPT / OpenAI** — 有外力三维 Navier-Stokes 爆破（千禧年问题 C/D，2026.09）& 722 篇数学手稿开源（BSD 猜想二次扭转、4D Kakeya 猜想、CM 阿贝尔簇有理 Hodge 猜想、Quasi-Riemann `Re(s)>7/8` 等，2026.10.06）
+- **GPT / OpenAI** — 矩阵乘法复杂度指数 `ω = 9/4`、有外力三维 Navier-Stokes 爆破（千禧年问题 C/D，2026.09）& 722 篇数学手稿开源（BSD 猜想二次扭转、4D Kakeya 猜想、CM 阿贝尔簇有理 Hodge 猜想、Quasi-Riemann `Re(s)>7/8` 等，2026.10.06）
   - OpenAI Navier-Stokes 研究发布页：https://openai.com/index/on-the-navier-stokes-millennium-prize-problem/
   - OpenAI 722 篇数学手稿仓库（`openai/math`）：https://github.com/openai/math
 
@@ -41,15 +41,16 @@
 - **DeepSeek** — 开源权重推理与稀疏 MoE 科研民主化（DeepSeek-R1 / 形式化定理证明）
   - DeepSeek-R1 论文：https://arxiv.org/abs/2501.12948
 
-- **Qwen / Kimi / Grok & 物理前沿** — 开源自动化软件工程生态、长程上下文科学归档、实时遥测与超导神经网络芯片托卡马克核聚变等离子体控制
+- **Kimi / Tencent Hunyuan（腾讯混元）/ Grok & 物理前沿** — 长程上下文科学归档与棱镜光谱、腾讯混元多模态大模型与 Hunyuan3D 几何生成（莫比乌斯双环流形）、实时遥测与超导神经网络芯片托卡马克核聚变等离子体控制
+  - 腾讯混元大模型 & Hunyuan3D：https://hunyuan.tencent.com/
   - 布鲁克海文国家实验室（BNL）/ PPPL 超导神经网络芯片托卡马克控制：https://www.bnl.gov/newsroom/news.php?a=112316
 
 ### ✦ 制作信息 / Credits
-- **制作日期**：2026.11.22
+- **制作日期**：2026.11.22（v2.0 导演剪辑版更新于 2026.11.25）
 - **音乐**：Andreas Waldetoft feat. Mia Stegmar — *Faster Than Light*（《群星 Stellaris》原声）
-- **角色原案**：zipzippipe（Kimi / DeepSeek / GPT / Claude / Gemini / Qwen / Grok）
-- **宇宙实拍素材**：NASA（ISS / SVS / SDO / JWST / Artemis，Public Domain）& ESO（CC-BY 4.0）
-- **画面渲染**：全流程 Python 程序化数学/宇宙渲染引擎 + 256 级抗锯齿矢量动画；角色立绘基于 zipzippipe 官方设定由 AI 辅助绘制并经程序实时边缘光合成
+- **角色原案**：zipzippipe（Kimi / DeepSeek / GPT / Claude / Gemini / Grok），腾讯混元娘形象基于混元莫比乌斯双环标志融合同画风原创绘制
+- **宇宙与算力实拍素材**：NASA（ISS / SVS / SDO / JWST / Artemis，Public Domain）、ESO（CC-BY 4.0）及无水印公开算力/数据中心映像
+- **画面渲染**：全流程 Python 程序化 18,000 粒子 3D 体积星海与数学渲染引擎 + 256 级抗锯齿矢量动画；角色立绘经程序实时亚像素边缘光合成
 
 ---
 
